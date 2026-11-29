@@ -1,0 +1,565 @@
+page {
+  --green: #23402e;
+  --green-2: #2f5a44;
+  --green-3: #e7efe8;
+  --green-4: #d6e3d7;
+  --gold: #b08d57;
+  --gold-2: #f1e5cb;
+  --gold-3: #8a6a3c;
+  --ink: #1f2a24;
+  --ink-2: #45544a;
+  --muted: #7c7468;
+  --faint: #a49a89;
+  --line: #e6ddcf;
+  --line-2: #d9cebc;
+  --paper: #fffdf8;
+  --cream: #f7f3ec;
+  --cream-2: #f0e9dd;
+  --danger: #b34332;
+  --danger-bg: #fbe9e6;
+  --warn: #a86f28;
+  --warn-bg: #fbf0dd;
+  --ok: #2f6b4f;
+  --ok-bg: #e5f1e9;
+  --info: #3c5d7a;
+  --info-bg: #e8f0f6;
+  --teal: #2d6a63;
+  --teal-bg: #e3f0ee;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: 28rpx;
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+view,
+text,
+button,
+input,
+textarea,
+image,
+scroll-view,
+swiper,
+swiper-item {
+  box-sizing: border-box;
+}
+
+image {
+  display: block;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  font-size: inherit;
+  line-height: inherit;
+  color: inherit;
+  text-align: inherit;
+}
+
+button::after {
+  border: none;
+}
+
+.page {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+}
+
+.pad {
+  padding-left: 28rpx;
+  padding-right: 28rpx;
+}
+
+.card {
+  background: var(--paper);
+  border: 1rpx solid var(--line);
+  border-radius: 24rpx;
+  box-shadow: 0 16rpx 48rpx rgba(35, 64, 46, 0.06);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.faint {
+  color: var(--faint);
+}
+
+.strong {
+  font-weight: 700;
+}
+
+.ellipsis {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+}
+
+.price {
+  color: var(--green);
+  font-weight: 700;
+  font-size: 34rpx;
+  letter-spacing: -0.5rpx;
+}
+
+.price-symbol {
+  font-size: 22rpx;
+  margin-right: 2rpx;
+}
+
+.price-old {
+  color: var(--faint);
+  font-size: 22rpx;
+  text-decoration: line-through;
+  margin-left: 8rpx;
+}
+
+.btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8rpx;
+  height: 84rpx;
+  padding: 0 32rpx;
+  border-radius: 42rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  letter-spacing: 0.5rpx;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.btn:active {
+  opacity: 0.82;
+  transform: scale(0.99);
+}
+
+/*
+ * WeChat's built-in style pins every non-mini button to width:184px with
+ * margin-left/right:auto (selector wx-button:not([size=mini]), specificity
+ * 0-1-1). That beats a single .btn class, so rows of action buttons overflow
+ * their cards and single buttons stay 184px wide. The doubled class raises
+ * specificity above the built-in rule; width is then decided by the button's
+ * content, the flex container, or .btn-block.
+ */
+.btn.btn {
+  width: auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #2f5a44, #23402e);
+  color: #fbf2de;
+  box-shadow: 0 12rpx 28rpx rgba(35, 64, 46, 0.22);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #c7a46d, #b08d57);
+  color: #fffaf0;
+}
+
+.btn-ghost {
+  background: var(--paper);
+  color: var(--green);
+  border: 1rpx solid var(--line-2);
+}
+
+.btn-soft {
+  background: var(--green-3);
+  color: var(--green);
+}
+
+.btn-danger {
+  background: var(--paper);
+  color: var(--danger);
+  border: 1rpx solid #e9c4bd;
+}
+
+.btn-sm {
+  height: 64rpx;
+  border-radius: 32rpx;
+  padding: 0 24rpx;
+  font-size: 24rpx;
+}
+
+.btn-xs {
+  height: 52rpx;
+  border-radius: 26rpx;
+  padding: 0 18rpx;
+  font-size: 22rpx;
+}
+
+.btn-block {
+  width: 100%;
+}
+
+.btn.btn-block {
+  width: 100%;
+}
+
+.btn[disabled],
+.btn.is-disabled {
+  opacity: 0.42;
+  box-shadow: none;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 2rpx 12rpx;
+  border-radius: 8rpx;
+  background: var(--green-3);
+  color: var(--green-2);
+  font-size: 20rpx;
+  font-weight: 600;
+}
+
+.tag-gold {
+  background: var(--gold-2);
+  color: var(--gold-3);
+}
+
+.tag-warn {
+  background: var(--warn-bg);
+  color: var(--warn);
+}
+
+.tag-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.tag-muted {
+  background: var(--cream-2);
+  color: var(--muted);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rpx 14rpx;
+  border-radius: 999rpx;
+  font-size: 20rpx;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.badge-warn { background: var(--warn-bg); color: var(--warn); }
+.badge-info { background: var(--info-bg); color: var(--info); }
+.badge-teal { background: var(--teal-bg); color: var(--teal); }
+.badge-ok { background: var(--ok-bg); color: var(--ok); }
+.badge-muted { background: var(--cream-2); color: var(--muted); }
+.badge-danger { background: var(--danger-bg); color: var(--danger); }
+.badge-gold { background: var(--gold-2); color: var(--gold-3); }
+
+.section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20rpx;
+  margin: 36rpx 0 18rpx;
+}
+
+.section-title {
+  display: flex;
+  align-items: baseline;
+  gap: 12rpx;
+  font-size: 34rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+  color: var(--ink);
+}
+
+.section-title::before {
+  content: "";
+  width: 6rpx;
+  height: 26rpx;
+  border-radius: 4rpx;
+  background: var(--gold);
+}
+
+.section-sub {
+  font-size: 21rpx;
+  color: var(--faint);
+  letter-spacing: 1rpx;
+}
+
+.section-more {
+  display: flex;
+  align-items: center;
+  gap: 4rpx;
+  font-size: 22rpx;
+  color: var(--muted);
+}
+
+.divider {
+  height: 1rpx;
+  background: var(--line);
+  margin: 24rpx 0;
+}
+
+.form-field {
+  margin-bottom: 26rpx;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+  margin-bottom: 12rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.form-label .required {
+  color: var(--danger);
+}
+
+.input,
+.textarea {
+  width: 100%;
+  background: #fffefb;
+  border: 1rpx solid var(--line-2);
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: var(--ink);
+}
+
+/* Single-line inputs need an explicit height + matching line-height. Without
+   them the native input keeps its own height while our padding pushes the
+   line box down, so the text is clipped until focus and then jumps. */
+.input {
+  height: 88rpx;
+  padding: 0 22rpx;
+  line-height: 88rpx;
+}
+
+.textarea {
+  height: 180rpx;
+  padding: 18rpx 22rpx;
+  line-height: 1.7;
+}
+
+.input-placeholder {
+  color: #b8ae9d;
+}
+
+.picker-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 84rpx;
+  padding: 0 22rpx;
+  background: #fffefb;
+  border: 1rpx solid var(--line-2);
+  border-radius: 16rpx;
+  font-size: 28rpx;
+}
+
+.picker-row .placeholder {
+  color: #b8ae9d;
+}
+
+.picker-arrow {
+  color: var(--faint);
+  font-size: 24rpx;
+}
+
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14rpx;
+  padding: 80rpx 0;
+  color: var(--muted);
+  font-size: 24rpx;
+}
+
+.spinner {
+  width: 30rpx;
+  height: 30rpx;
+  border-radius: 50%;
+  border: 4rpx solid var(--line-2);
+  border-top-color: var(--green-2);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.empty-wrap {
+  padding: 40rpx 0;
+}
+
+.error-state {
+  margin: 40rpx 28rpx;
+  padding: 40rpx 32rpx;
+  background: var(--paper);
+  border: 1rpx solid var(--line);
+  border-radius: 24rpx;
+  text-align: center;
+}
+
+.error-mark {
+  width: 76rpx;
+  height: 76rpx;
+  margin: 0 auto 18rpx;
+  border-radius: 50%;
+  background: var(--danger-bg);
+  color: var(--danger);
+  font-size: 34rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.error-state .title {
+  font-size: 28rpx;
+  font-weight: 700;
+  margin-bottom: 10rpx;
+}
+
+.error-state .desc {
+  font-size: 23rpx;
+  color: var(--muted);
+  line-height: 1.7;
+  margin-bottom: 24rpx;
+}
+
+.seal {
+  width: 84rpx;
+  height: 84rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--green);
+  color: var(--gold-2);
+  font-size: 32rpx;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 2rpx rgba(216, 194, 144, 0.38);
+}
+
+.thumb {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 18rpx;
+  overflow: hidden;
+  background: var(--cream-2);
+  flex: none;
+}
+
+.thumb image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+.fixed-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 30;
+  padding: 18rpx 28rpx calc(18rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 253, 248, 0.97);
+  border-top: 1rpx solid var(--line);
+  box-shadow: 0 -12rpx 36rpx rgba(35, 64, 46, 0.06);
+}
+
+.hairline-top {
+  border-top: 1rpx solid var(--line);
+}
+
+.center {
+  text-align: center;
+}
+
+.guest-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6rpx;
+  padding: 4rpx 12rpx;
+  border-radius: 999rpx;
+  background: rgba(241, 229, 203, 0.16);
+  color: #e7d3a7;
+  font-size: 19rpx;
+  border: 1rpx solid rgba(231, 211, 167, 0.28);
+}
+
+.guest-chip-dark {
+  background: var(--gold-2);
+  color: var(--gold-3);
+  border-color: transparent;
+}
+
+.status-tabs {
+  display: flex;
+  gap: 8rpx;
+  padding: 16rpx 20rpx;
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.status-tab {
+  flex: none;
+  padding: 12rpx 22rpx;
+  border-radius: 30rpx;
+  font-size: 24rpx;
+  color: var(--muted);
+  background: transparent;
+}
+
+.status-tab.is-active {
+  background: var(--green);
+  color: #f8efdc;
+  font-weight: 600;
+}
+
+.dot {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: var(--gold);
+}
+
+.fade-in {
+  animation: fadeIn 0.28s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12rpx); }
+  to { opacity: 1; transform: translateY(0); }
+}

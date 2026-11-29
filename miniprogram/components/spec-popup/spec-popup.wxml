@@ -1,0 +1,44 @@
+<view wx:if="{{show}}" class="spec-layer">
+  <view class="spec-mask" bindtap="close" catchtouchmove="noop"></view>
+  <view class="spec-sheet" catchtap="noop">
+    <view class="sheet-head">
+      <view class="sheet-copy">
+        <text class="eyebrow">选择规格</text>
+        <text class="sheet-title">{{current.name || '请选择规格'}}</text>
+      </view>
+      <view class="close" bindtap="close">×</view>
+    </view>
+
+    <view class="price-line">
+      <text class="price">{{current.priceText || '—'}}</text>
+      <text class="stock" wx:if="{{current}}">库存 {{current.stock}} 件</text>
+    </view>
+
+    <view class="spec-list">
+      <view
+        wx:for="{{sheetSkus}}"
+        wx:key="id"
+        class="spec-chip {{current.id === item.id ? 'is-active' : ''}} {{item.disabled ? 'is-disabled' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="select"
+      >
+        <text>{{item.name}}</text>
+        <text wx:if="{{item.disabled}}" class="chip-note">售罄</text>
+      </view>
+    </view>
+
+    <view class="qty-line">
+      <text class="qty-label">购买数量</text>
+      <view class="stepper">
+        <view class="step-btn {{qty <= 1 ? 'is-disabled' : ''}}" data-delta="-1" bindtap="changeQty">−</view>
+        <text class="step-value">{{qty}}</text>
+        <view class="step-btn {{qty >= maxQty ? 'is-disabled' : ''}}" data-delta="1" bindtap="changeQty">＋</view>
+      </view>
+    </view>
+
+    <button class="btn btn-primary btn-block confirm-btn" bindtap="confirm" disabled="{{!current || current.disabled}}">
+      {{current && !current.disabled ? '确定' : '暂时售罄'}}
+    </button>
+    <view class="safe-bottom"></view>
+  </view>
+</view>

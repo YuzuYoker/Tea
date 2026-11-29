@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "茶品分类",
+  "usingComponents": {
+    "empty-state": "/components/empty-state/empty-state"
+  }
+}

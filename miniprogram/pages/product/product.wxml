@@ -1,0 +1,95 @@
+<view class="product-page">
+  <view wx:if="{{loading}}" class="loading"><view class="spinner"></view><text>正在取茶…</text></view>
+
+  <view wx:elif="{{error}}" class="error-state">
+    <view class="error-mark">!</view>
+    <view class="title">没有取到这泡茶</view>
+    <view class="desc">{{error}}</view>
+    <view class="btn btn-primary btn-sm" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <view class="gallery">
+      <swiper class="gallery-swiper" circular bindchange="onImageChange">
+        <swiper-item wx:for="{{images}}" wx:key="*this">
+          <image class="gallery-img" src="{{item}}" mode="aspectFill" data-index="{{index}}" bindtap="onPreview" />
+        </swiper-item>
+      </swiper>
+      <view class="gallery-index">{{imageIndex + 1}} / {{images.length}}</view>
+      <view wx:if="{{soldOut}}" class="sold-mask">暂时售罄</view>
+    </view>
+
+    <view class="main-card pad">
+      <view class="price-row">
+        <view class="price-group">
+          <text class="price">{{displayPrice}}</text>
+          <text wx:if="{{displayMarket}}" class="price-old">{{displayMarket}}</text>
+        </view>
+        <text class="sales">已售 {{product.salesCount || 0}}</text>
+      </view>
+      <text class="name">{{product.name}}</text>
+      <text class="subtitle">{{product.subtitle}}</text>
+      <view class="tag-row">
+        <text class="tag">{{product.category.name}}</text>
+        <text class="tag tag-gold">云南古树</text>
+        <text class="tag tag-muted">演示商品</text>
+      </view>
+    </view>
+
+    <view class="spec-card card pad" bindtap="onSpecRowTap">
+      <view class="spec-left">
+        <text class="spec-label">规格</text>
+        <text class="spec-value">{{specSummary}}</text>
+      </view>
+      <text class="chevron">›</text>
+    </view>
+
+    <view class="service-card card">
+      <view class="service-row">
+        <text class="service-label">运费</text>
+        <text class="service-value">满 ¥299 包邮，未满 ¥12</text>
+      </view>
+      <view class="service-row">
+        <text class="service-label">支付</text>
+        <text class="service-value">演示支付，不产生真实扣款</text>
+      </view>
+      <view class="service-row">
+        <text class="service-label">售后</text>
+        <text class="service-value">已付款订单可提交一条售后需求</text>
+      </view>
+    </view>
+
+    <view class="desc-card card pad">
+      <view class="desc-title">茶品详情</view>
+      <text wx:for="{{descParagraphs}}" wx:key="*this" class="desc-p">{{item}}</text>
+      <view class="desc-note">
+        <view class="desc-seal">茶</view>
+        <text>一山一味 · 古树纯料</text>
+      </view>
+    </view>
+
+    <view class="bottom-space"></view>
+
+    <view class="fixed-bar detail-bar">
+      <view class="bar-icon" bindtap="onCartTap">
+        <text class="bar-icon-mark">袋</text>
+        <text class="bar-icon-text">购物车</text>
+        <view wx:if="{{cartCount}}" class="bar-badge">{{cartCount > 99 ? '99+' : cartCount}}</view>
+      </view>
+      <view class="bar-icon" bindtap="onContact">
+        <text class="bar-icon-mark">聊</text>
+        <text class="bar-icon-text">客服</text>
+      </view>
+      <button class="btn btn-ghost btn-sm bar-btn" bindtap="onAddTap" disabled="{{soldOut}}">加入购物车</button>
+      <button class="btn btn-primary btn-sm bar-btn" bindtap="onBuyTap" disabled="{{soldOut}}">立即购买</button>
+    </view>
+
+    <spec-popup
+      show="{{showSpec}}"
+      skus="{{product.skus}}"
+      selected-id="{{selectedSkuId}}"
+      bind:close="onSpecClose"
+      bind:confirm="onSpecConfirm"
+    />
+  </block>
+</view>

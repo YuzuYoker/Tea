@@ -1,0 +1,18 @@
+{
+  "name": "chayun-shanlin-tea-shop",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "茶韵山林古树茶：原生微信小程序商城 + 运营后台 + 个人/企业 CRM",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "reset": "node scripts/reset.js",
+    "test": "node --test tests/api.test.mjs",
+    "verify:mp": "node scripts/verify-miniprogram.mjs",
+    "assets": "python scripts/generate_assets.py",
+    "package": "python scripts/package_submission.py"
+  }
+}

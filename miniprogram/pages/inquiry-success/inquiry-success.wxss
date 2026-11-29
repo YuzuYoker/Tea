@@ -1,0 +1,150 @@
+.success-page {
+  background: #f7f3ec;
+  padding-bottom: 40rpx;
+}
+
+.success-hero {
+  padding: 52rpx 40rpx 46rpx;
+  border-radius: 0 0 38rpx 38rpx;
+  background:
+    radial-gradient(480rpx 280rpx at 92% 0%, rgba(216, 194, 144, 0.28), transparent 70%),
+    linear-gradient(145deg, #2b4d38, #1a3021);
+  color: #f6ecd8;
+  text-align: center;
+}
+
+.success-seal {
+  width: 108rpx;
+  height: 108rpx;
+  margin: 0 auto 22rpx;
+  border-radius: 50%;
+  border: 2rpx solid rgba(216, 194, 144, 0.46);
+  background: rgba(255, 255, 255, 0.06);
+  color: #e7d3a7;
+  font-size: 44rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.success-kicker {
+  display: block;
+  font-size: 19rpx;
+  color: #d8c28b;
+  letter-spacing: 4rpx;
+}
+
+.success-title {
+  display: block;
+  margin-top: 14rpx;
+  font-size: 42rpx;
+  font-weight: 700;
+  letter-spacing: 2rpx;
+}
+
+.success-desc {
+  display: block;
+  margin: 16rpx auto 0;
+  max-width: 540rpx;
+  font-size: 22rpx;
+  line-height: 1.8;
+  color: rgba(246, 236, 216, 0.6);
+}
+
+.card {
+  margin: 20rpx 28rpx 0;
+  padding: 24rpx;
+}
+
+.inquiry-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #f0e9dd;
+}
+
+.inquiry-row:last-child {
+  border-bottom: none;
+}
+
+.inquiry-label {
+  flex: none;
+  font-size: 21rpx;
+  color: #a49a89;
+}
+
+.inquiry-no {
+  font-size: 22rpx;
+  color: #2f5a44;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  text-align: right;
+}
+
+.inquiry-value {
+  font-size: 23rpx;
+  font-weight: 600;
+  color: #1f2a24;
+  text-align: right;
+}
+
+.steps-title {
+  display: block;
+  margin-bottom: 18rpx;
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #1f2a24;
+}
+
+.step-row {
+  display: flex;
+  gap: 16rpx;
+  padding: 12rpx 0;
+}
+
+.step-mark {
+  width: 48rpx;
+  height: 48rpx;
+  border-radius: 50%;
+  background: #e7efe8;
+  color: #2f5a44;
+  font-size: 18rpx;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.step-title {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #1f2a24;
+}
+
+.step-desc {
+  display: block;
+  margin-top: 3rpx;
+  font-size: 20rpx;
+  line-height: 1.65;
+  color: #9b9181;
+}
+
+.success-note {
+  margin: 22rpx 34rpx 0;
+  font-size: 19rpx;
+  line-height: 1.7;
+  color: #a49a89;
+  text-align: center;
+}
+
+.actions {
+  margin: 32rpx 28rpx 0;
+}
+
+.second-btn {
+  margin-top: 14rpx;
+}

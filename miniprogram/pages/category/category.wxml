@@ -1,0 +1,110 @@
+<view class="category-page">
+  <view class="topbar">
+    <view class="search-bar">
+      <text class="search-icon">⌕</text>
+      <input
+        class="search-input"
+        value="{{searchValue}}"
+        placeholder="搜索茶品、山头或礼盒"
+        placeholder-class="search-placeholder"
+        confirm-type="search"
+        bindinput="onSearchInput"
+        bindconfirm="onSearchConfirm"
+      />
+      <text wx:if="{{searchValue}}" class="search-clear" bindtap="onClearSearch">×</text>
+      <view class="search-go" bindtap="onSearchConfirm">搜索</view>
+    </view>
+    <view class="sort-row">
+      <view class="sort-chip {{sort === 'default' ? 'is-active' : ''}}" data-sort="default" bindtap="onSortTap">综合</view>
+      <view class="sort-chip {{sort === 'sales' ? 'is-active' : ''}}" data-sort="sales" bindtap="onSortTap">销量</view>
+      <view class="sort-chip {{sort === 'price_asc' || sort === 'price_desc' ? 'is-active' : ''}}" data-sort="price" bindtap="onSortTap">
+        价格 {{sort === 'price_desc' ? '↓' : '↑'}}
+      </view>
+      <view class="sort-count">共 {{total}} 款</view>
+    </view>
+  </view>
+
+  <view class="category-body" style="height: {{bodyHeight}}px;">
+    <scroll-view class="rail" scroll-y enhanced show-scrollbar="{{false}}">
+      <view class="rail-item {{activeCategoryId === 0 ? 'is-active' : ''}}" data-id="0" bindtap="onCategoryTap">
+        <view class="rail-mark">全</view>
+        <text>全部</text>
+      </view>
+      <view
+        wx:for="{{categories}}"
+        wx:key="id"
+        class="rail-item {{activeCategoryId === item.id ? 'is-active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onCategoryTap"
+      >
+        <image class="rail-icon" src="{{item.iconUrl}}" mode="aspectFill" />
+        <text>{{item.name}}</text>
+      </view>
+    </scroll-view>
+
+    <scroll-view
+      class="product-list"
+      scroll-y
+      enhanced
+      show-scrollbar="{{false}}"
+      scroll-top="{{scrollTop}}"
+      lower-threshold="120"
+      bindscrolltolower="onLoadMore"
+    >
+      <view class="list-caption">
+        <view>
+          <text class="caption-title">{{activeCategoryName}}</text>
+          <text class="caption-sub">{{captionSub}}</text>
+        </view>
+        <text class="caption-count">{{total}} 款</text>
+      </view>
+
+      <view wx:if="{{loading}}" class="loading"><view class="spinner"></view><text>正在找茶…</text></view>
+
+      <view wx:elif="{{error}}" class="list-error">
+        <view class="error-mark">!</view>
+        <text class="error-title">暂时没有取到茶品</text>
+        <text class="error-desc">{{error}}</text>
+        <view class="btn btn-primary btn-sm" bindtap="onRetry">重新加载</view>
+      </view>
+
+      <block wx:elif="{{products.length}}">
+        <view
+          wx:for="{{products}}"
+          wx:key="id"
+          class="product-row"
+          data-id="{{item.id}}"
+          bindtap="onProductTap"
+          hover-class="product-row--hover"
+        >
+          <view class="row-cover">
+            <image src="{{item.cover}}" mode="aspectFill" lazy-load />
+            <text wx:if="{{item.soldOut}}" class="row-sold">售罄</text>
+          </view>
+          <view class="row-info">
+            <text class="row-name ellipsis">{{item.name}}</text>
+            <text class="row-sub ellipsis">{{item.subtitle}}</text>
+            <view class="row-tags">
+              <text class="tag">{{item.category.name}}</text>
+              <text class="row-sales">已售 {{item.salesCount || 0}}</text>
+            </view>
+            <view class="row-bottom">
+              <text class="price">{{item.priceText}}</text>
+              <text class="row-arrow">›</text>
+            </view>
+          </view>
+        </view>
+        <view wx:if="{{loadingMore}}" class="loading"><view class="spinner"></view><text>再取一泡…</text></view>
+        <view wx:elif="{{products.length >= total}}" class="list-end">— 山野有尽，茶意无穷 —</view>
+      </block>
+
+      <empty-state
+        wx:else
+        title="没有找到这款茶"
+        description="换个关键词，或去全部分类看看。"
+        action-text="看看全部茶品"
+        bind:action="onClearSearch"
+      />
+    </scroll-view>
+  </view>
+</view>

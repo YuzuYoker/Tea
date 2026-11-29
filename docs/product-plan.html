@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>茶韵山林 · 茶叶电商小程序产品规划</title>
+<style>
+  :root {
+    --ink: #1f2a24;
+    --ink-2: #405046;
+    --muted: #7c7468;
+    --faint: #a49a89;
+    --line: #e4dacb;
+    --line-2: #d5c7b1;
+    --paper: #fffdf8;
+    --cream: #f7f3ec;
+    --cream-2: #f1eadf;
+    --green: #23402e;
+    --green-2: #2f5a44;
+    --green-3: #e9f0e9;
+    --gold: #b08d57;
+    --gold-2: #f1e5cb;
+    --gold-3: #82632f;
+    --danger: #a94434;
+    --info: #3c5d7a;
+    --teal: #2d6a63;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background:
+      radial-gradient(900px 520px at 96% -6%, rgba(176, 141, 87, 0.10), transparent 60%),
+      radial-gradient(800px 500px at 0% 100%, rgba(47, 90, 68, 0.05), transparent 55%),
+      var(--cream);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 15px;
+    line-height: 1.8;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--green-2); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  header.cover {
+    position: relative;
+    overflow: hidden;
+    padding: 76px clamp(28px, 8vw, 120px) 64px;
+    color: #f6ecd8;
+    background:
+      radial-gradient(1000px 560px at 88% 0%, rgba(216, 194, 144, 0.28), transparent 60%),
+      radial-gradient(720px 420px at 4% 100%, rgba(255, 255, 255, 0.05), transparent 60%),
+      linear-gradient(150deg, #2b4d38 0%, #23402e 46%, #172b1d 100%);
+  }
+  header.cover::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(rgba(255,255,255,0.10) 0.7px, transparent 0.7px),
+      radial-gradient(rgba(255,255,255,0.05) 0.7px, transparent 0.7px);
+    background-size: 28px 28px, 17px 17px;
+    opacity: 0.55;
+  }
+  .cover-inner { position: relative; z-index: 1; max-width: 1120px; margin: 0 auto; }
+  .cover-top { display: flex; align-items: center; gap: 18px; margin-bottom: 46px; }
+  .seal {
+    width: 74px; height: 74px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    border: 1px solid rgba(216, 194, 144, 0.5);
+    color: #e7d3a7; font-family: "Songti SC", "SimSun", serif;
+    font-size: 30px; font-weight: 700;
+    box-shadow: inset 0 0 0 4px rgba(216, 194, 144, 0.08);
+    flex: none;
+  }
+  .cover-top h1 { margin: 0; font-family: "Songti SC", "SimSun", serif; font-size: 24px; letter-spacing: 8px; }
+  .cover-top p { margin: 4px 0 0; font-size: 10px; letter-spacing: 4px; color: rgba(246,236,216,0.5); }
+  .cover-kicker { margin: 0 0 18px; font-size: 11px; font-weight: 700; letter-spacing: 4px; color: #d8c28b; }
+  .cover h2 {
+    margin: 0;
+    max-width: 900px;
+    font-family: "Songti SC", "SimSun", serif;
+    font-size: clamp(38px, 6vw, 66px);
+    line-height: 1.25;
+    letter-spacing: 3px;
+    font-weight: 700;
+  }
+  .cover-lead { max-width: 760px; margin: 24px 0 0; color: rgba(246,236,216,0.7); font-size: 16px; line-height: 1.9; }
+  .cover-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+  .cover-meta span {
+    padding: 7px 14px; border: 1px solid rgba(216,194,144,0.24); border-radius: 999px;
+    font-size: 11px; color: rgba(246,236,216,0.72);
+  }
+  .cover-note { margin-top: 48px; font-size: 11px; color: rgba(246,236,216,0.35); letter-spacing: 1px; }
+
+  .layout { max-width: 1120px; margin: 0 auto; padding: 48px clamp(18px, 4vw, 40px) 90px; display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 44px; }
+  nav.toc { position: sticky; top: 28px; align-self: start; padding: 20px 18px; background: rgba(255,253,248,0.7); border: 1px solid var(--line); border-radius: 16px; backdrop-filter: blur(6px); }
+  nav.toc p { margin: 0 0 12px; font-size: 10px; font-weight: 700; letter-spacing: 3px; color: var(--faint); }
+  nav.toc a { display: block; padding: 5px 0; font-size: 12px; color: var(--muted); }
+  nav.toc a:hover { color: var(--green-2); }
+  nav.toc a.sub { padding-left: 12px; font-size: 11px; color: var(--faint); }
+
+  main { min-width: 0; }
+  section.doc-section { margin-bottom: 64px; scroll-margin-top: 26px; }
+  .section-kicker { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 10px; font-weight: 700; letter-spacing: 3px; color: var(--gold-3); }
+  .section-kicker::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  h2.doc-title { margin: 0 0 14px; font-family: "Songti SC", "SimSun", serif; font-size: clamp(27px, 4vw, 36px); line-height: 1.35; letter-spacing: 1px; }
+  h3 { margin: 34px 0 12px; font-size: 18px; letter-spacing: 0.5px; }
+  h4 { margin: 24px 0 8px; font-size: 14px; color: var(--ink-2); }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 16px; color: var(--ink-2); line-height: 1.95; }
+  .muted { color: var(--muted); }
+  .small { font-size: 12px; line-height: 1.75; }
+  .card { padding: 22px 24px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 12px 32px rgba(42,56,44,0.05); }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+  .badge { display: inline-flex; align-items: center; padding: 2px 9px; border-radius: 999px; font-size: 10px; font-weight: 700; background: var(--cream-2); color: var(--muted); white-space: nowrap; }
+  .badge.green { background: var(--green-3); color: var(--green-2); }
+  .badge.gold { background: var(--gold-2); color: var(--gold-3); }
+  .badge.warn { background: #fbf0dd; color: #a86f28; }
+  .badge.red { background: #fbe9e6; color: var(--danger); }
+  .badge.info { background: #e8f0f6; color: var(--info); }
+
+  table { width: 100%; border-collapse: separate; border-spacing: 0; margin: 14px 0 20px; font-size: 13px; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  th, td { padding: 11px 13px; text-align: left; vertical-align: top; border-bottom: 1px solid #f0e9dd; }
+  th { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); background: #fbf7ef; font-weight: 700; white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  td code, p code, li code { padding: 1px 5px; border-radius: 4px; background: var(--cream-2); font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; color: var(--green-2); }
+  ul, ol { margin: 10px 0 16px; padding-left: 22px; }
+  li { margin: 5px 0; }
+  .callout { margin: 18px 0; padding: 16px 18px; border-left: 3px solid var(--gold); border-radius: 0 12px 12px 0; background: var(--gold-2); color: #5e4c2c; font-size: 13px; line-height: 1.8; }
+  .callout.green { border-left-color: var(--green-2); background: var(--green-3); color: var(--green); }
+  .callout.warn { border-left-color: #b2762d; background: #fbf0dd; color: #7a5324; }
+
+  .flow { display: grid; grid-template-columns: repeat(auto-fit, minmax(128px, 1fr)); align-items: stretch; gap: 10px; margin: 18px 0 22px; }
+  .flow-step { min-width: 0; padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--paper); box-shadow: 0 8px 20px rgba(42,56,44,0.04); }
+  .flow-step .no { display: block; margin-bottom: 4px; font-size: 9px; font-weight: 700; letter-spacing: 2px; color: var(--gold); }
+  .flow-step strong { display: block; font-size: 13px; }
+  .flow-step small { display: block; margin-top: 3px; font-size: 10px; line-height: 1.55; color: var(--muted); }
+  .flow-arrow { display: none; }
+  .flow-step.dark { background: linear-gradient(145deg, #2b4d38, #1c3324); border-color: transparent; color: #f6ecd8; }
+  .flow-step.dark small { color: rgba(246,236,216,0.55); }
+  .flow-step.dark .no { color: #d8c28b; }
+
+  .role-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .role-card { padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--paper); }
+  .role-card h4 { margin: 0 0 6px; font-size: 15px; }
+  .role-card p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.75; }
+  .role-card.super { border-color: #e2cfa9; background: linear-gradient(150deg, #fffaf0, #fbf1df); }
+
+  .menu-tree { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; line-height: 2; background: #1f3426; color: #e7d8b9; padding: 20px 22px; border-radius: 14px; overflow-x: auto; }
+  .menu-tree .muted { color: #8fa795; }
+
+  .question { display: flex; gap: 18px; padding: 20px; margin-bottom: 14px; background: var(--paper); border: 1px solid var(--line); border-radius: 16px; }
+  .question-no { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--green); color: #e7d3a7; display: flex; align-items: center; justify-content: center; font-family: "Songti SC", "SimSun", serif; font-size: 18px; }
+  .question h4 { margin: 0 0 5px; font-size: 15px; }
+  .question p { margin: 4px 0; font-size: 12.5px; line-height: 1.75; color: var(--muted); }
+  .question p strong { color: var(--ink-2); }
+
+  .phase { display: grid; grid-template-columns: 78px minmax(0, 1fr); gap: 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+  .phase:last-child { border-bottom: none; }
+  .phase-no { font-size: 10px; font-weight: 700; letter-spacing: 2px; color: var(--gold); padding-top: 2px; }
+  .phase h4 { margin: 0 0 3px; font-size: 15px; }
+  .phase p { margin: 0; font-size: 12.5px; color: var(--muted); line-height: 1.75; }
+
+  .acceptance { font-size: 12px; }
+  .acceptance th, .acceptance td { padding: 9px 10px; }
+  .tick { color: var(--green-2); font-weight: 700; }
+  .footer { max-width: 1120px; margin: 0 auto; padding: 0 clamp(18px,4vw,40px) 60px; font-size: 11px; color: var(--faint); line-height: 1.9; }
+  .footer strong { color: var(--muted); }
+
+  @media (max-width: 900px) {
+    .layout { grid-template-columns: 1fr; gap: 24px; }
+    nav.toc { position: static; display: none; }
+    .grid-2, .grid-3, .role-grid { grid-template-columns: 1fr; }
+    .flow-step { min-width: 0; }
+  }
+  @media (max-width: 600px) {
+    header.cover { padding: 52px 22px 48px; }
+    .cover-top { margin-bottom: 30px; }
+    .cover h2 { font-size: 34px; }
+    .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .question { flex-direction: column; gap: 10px; }
+    .phase { grid-template-columns: 1fr; gap: 4px; }
+    table { font-size: 12px; }
+    th, td { padding: 9px 10px; }
+  }
+  @media print {
+    body { background: #fff; }
+    header.cover { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    nav.toc { display: none; }
+    .layout { display: block; max-width: none; padding: 30px 0; }
+    section.doc-section { break-inside: avoid; margin-bottom: 36px; }
+    .footer { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-inner">
+    <div class="cover-top">
+      <div class="seal">茶</div>
+      <div>
+        <h1>茶韵山林</h1>
+        <p>YUNNAN ANCIENT TREE TEA</p>
+      </div>
+    </div>
+    <p class="cover-kicker">产品规划 · C 端商城 / 运营后台 / 客户 CRM</p>
+    <h2>客来茶当酒<br>韵满山林古树茶</h2>
+    <p class="cover-lead">以个人消费者购物为主、企业采购询价为独立支线的茶叶电商微信小程序。后台首先服务商城运营，其次通过 CRM 维护个人用户与企业客户。</p>
+    <div class="cover-meta">
+      <span>原生微信小程序</span>
+      <span>零售订单</span>
+      <span>企业询价</span>
+      <span>个人 CRM</span>
+      <span>企业 CRM</span>
+      <span>演示支付</span>
+    </div>
+    <p class="cover-note">交付版本 2026-11 · 演示数据 · 所有支付均为模拟，不产生真实扣款</p>
+  </div>
+</header>
+
+<div class="layout">
+  <nav class="toc">
+    <p>目录</p>
+    <a href="#background">01 背景与定位</a>
+    <a href="#roles">02 用户与角色</a>
+    <a href="#boundary">03 业务边界</a>
+    <a href="#retail-flow">04 C 端购物主流程</a>
+    <a href="#inquiry-flow">05 企业询价支流程</a>
+    <a href="#admin">06 后台菜单与权限</a>
+    <a href="#data">07 最小数据结构</a>
+    <a href="#rules">08 关键业务规则</a>
+    <a href="#questions">09 三个待确认问题</a>
+    <a href="#order">10 实施顺序</a>
+    <a href="#acceptance">11 验收对照</a>
+  </nav>
+
+  <main>
+    <section class="doc-section" id="background">
+      <div class="section-kicker">01 / BACKGROUND</div>
+      <h2 class="doc-title">背景与定位</h2>
+      <p class="lead">茶韵山林专营云南古树茶，集生产、销售于一体。小程序面向以个人消费者为主的零售场景，同时保留一个独立的企业采购入口，避免把企业询价硬塞进普通电商结算流程。</p>
+      <div class="grid-2">
+        <div class="card">
+          <h4>产品目标</h4>
+          <ul class="small">
+            <li>个人用户无需企业资料即可完成浏览、选规格、加购、结算与售后。</li>
+            <li>订单金额与库存由服务端校验，保存不可变订单快照。</li>
+            <li>运营后台能改商品、库存、发货、售后与首页内容，并即时反映到小程序。</li>
+            <li>同一访客重复下单不会产生重复客户；个人与企业资料分开维护。</li>
+            <li>企业询价自动进入企业 CRM，支持联系人关联个人客户。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>本次不解决</h4>
+          <ul class="small">
+            <li>真实微信支付、退款原路返回与商户号接入。</li>
+            <li>多版本 PDF 报价、正式报价单审批流。</li>
+            <li>微信授权登录、短信验证与真实手机号绑定。</li>
+            <li>第三方快递轨迹查询、发票开具与电子合同。</li>
+            <li>待付款超时自动取消的定时任务。</li>
+          </ul>
+        </div>
+      </div>
+      <div class="callout green"><strong>一句话边界：</strong>零售订单是企业询价不能替代的普通电商链路；企业询价也不应污染个人 checkout。两条流程共享商品与用户基础数据，但订单、询价、个人与企业资料分别建模。</div>
+    </section>
+
+    <section class="doc-section" id="roles">
+      <div class="section-kicker">02 / ROLES</div>
+      <h2 class="doc-title">用户与角色</h2>
+      <p>角色不是“页面可见性”的装饰，而是数据权限边界。小程序用户由设备访客会话识别；后台管理员由服务端会话与角色守卫共同保护。</p>
+      <div class="role-grid">
+        <div class="role-card">
+          <h4>个人消费者 <span class="badge green">C 端</span></h4>
+          <p>浏览茶品、选择规格、购物车、收货地址、零售订单、演示支付、物流查看、确认收货、售后。个人购物不要求企业资料或先询价。</p>
+        </div>
+        <div class="role-card">
+          <h4>企业采购联系人 <span class="badge gold">C 端支线</span></h4>
+          <p>从独立的企业采购入口提交批量采购 / 节礼定制需求。提交后生成企业询价，并成为企业联系人；同一人仍可继续以个人身份零售购物。</p>
+        </div>
+        <div class="role-card">
+          <h4>运营专员 <span class="badge info">operator</span></h4>
+          <p>概览、商品、库存、首页内容、订单、发货、售后、询价跟进。不能查看个人与企业 CRM 档案（服务端 403，菜单隐藏）。</p>
+        </div>
+        <div class="role-card super">
+          <h4>超级管理员 <span class="badge gold">super</span></h4>
+          <p>拥有运营专员全部能力，并负责个人客户、企业客户、联系人、标签、备注、服务记录与企业绑定。</p>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>能力</th><th>个人消费者</th><th>企业联系人</th><th>运营专员</th><th>超级管理员</th></tr></thead>
+        <tbody>
+          <tr><td>浏览 / 加购 / 零售下单</td><td>✓</td><td>✓（可同时零售）</td><td>—</td><td>—</td></tr>
+          <tr><td>商品、库存、上下架</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>
+          <tr><td>订单发货 / 售后处理</td><td>查看自己的</td><td>查看自己的</td><td>✓ 全部</td><td>✓ 全部</td></tr>
+          <tr><td>企业询价跟进</td><td>提交</td><td>提交</td><td>✓</td><td>✓</td></tr>
+          <tr><td>个人 / 企业 CRM</td><td>—</td><td>—</td><td>✗ 403</td><td>✓</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="doc-section" id="boundary">
+      <div class="section-kicker">03 / BOUNDARY</div>
+      <h2 class="doc-title">零售订单、企业询价与客户类型</h2>
+      <p>三类对象分别建模，不能混成一张“订单 / 客户”表。个人与企业可以有“同一个人”的关系，但资料实体仍保持独立。</p>
+      <table>
+        <thead><tr><th>维度</th><th>零售订单</th><th>企业询价</th><th>个人客户</th><th>企业客户</th></tr></thead>
+        <tbody>
+          <tr><td>触发入口</td><td>商品详情 / 购物车 / 结算</td><td>首页与“我的”中的企业采购入口</td><td>访问小程序即建立访客档案</td><td>企业询价自动建档，或后台手工新增</td></tr>
+          <tr><td>关键字段</td><td>商品快照、规格、数量、成交价、运费、收货地址、支付 / 履约状态</td><td>企业、联系人、采购类型、意向商品、数量、预算、期望交期、跟进状态</td><td>昵称、手机号、标签、备注、服务记录</td><td>企业名、等级、行业、标签、联系人、询价与跟进</td></tr>
+          <tr><td>是否要求企业资料</td><td><strong>否</strong></td><td><strong>是</strong></td><td>否</td><td>是</td></tr>
+          <tr><td>价格与库存</td><td>服务端实时计价并扣减库存</td><td>不锁库存，由顾问人工报价</td><td>—</td><td>—</td></tr>
+          <tr><td>状态</td><td>待付款 / 待发货 / 已发货 / 已完成 / 已取消</td><td>新询价 / 已联系 / 已报价 / 已成交 / 已流失</td><td>标签 + 服务记录</td><td>等级 + 跟进记录</td></tr>
+          <tr><td>关联方式</td><td>user_id → 个人客户</td><td>contact_id + user_id</td><td>1 个 user 可关联 N 个订单 / 地址</td><td>1 个企业 1—N 联系人；联系人可关联 1 个 user</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn"><strong>同一个人既是零售用户又是企业联系人：</strong>企业联系人表保存 <code>user_id</code>，指向个人客户。小程序提交询价时自动关联当前访客；后台也可手动把联系人绑定到个人客户。个人档案显示“关联企业联系人”，企业档案显示“关联个人客户”。正式版仍需短信验证手机号，避免冒用他人手机号建立关联。</div>
+    </section>
+
+    <section class="doc-section" id="retail-flow">
+      <div class="section-kicker">04 / RETAIL FLOW</div>
+      <h2 class="doc-title">C 端购物主流程</h2>
+      <p>零售链路以“服务端校验 + 订单快照 + 演示支付”为核心。前端负责体验，服务端负责金额、库存、幂等与权限。</p>
+      <div class="flow">
+        <div class="flow-step"><span class="no">01</span><strong>浏览与寻茶</strong><small>首页轮播 / 分类 / 搜索 / 精选</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="no">02</span><strong>商品详情</strong><small>图片、描述、规格、库存、加购 / 立即购买</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="no">03</span><strong>购物车</strong><small>勾选、数量调整、失效提示、删除</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="no">04</span><strong>结算</strong><small>地址、商品、运费、应付合计；服务端 Preview</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step dark"><span class="no">05</span><strong>提交订单</strong><small>校验售价 / 规格 / 库存；快照；幂等</small></div>
+      </div>
+      <div class="flow">
+        <div class="flow-step"><span class="no">06</span><strong>待付款</strong><small>演示支付，不产生真实扣款</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="no">07</span><strong>待发货</strong><small>已付款，后台登记物流</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="no">08</span><strong>已发货</strong><small>用户查看物流公司 / 运单号</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="no">09</span><strong>已完成</strong><small>用户确认收货</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="no">10</span><strong>售后</strong><small>每单一条，查看商家反馈</small></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h4>取消分支</h4>
+          <p class="small">待付款订单可由用户取消，同一事务内回补库存并写库存流水；已付款后不允许直接取消，避免绕过售后。重复取消只释放一次库存。</p>
+        </div>
+        <div class="card">
+          <h4>支付口径</h4>
+          <p class="small"><span class="badge gold">demo</span> 演示支付由服务端显式写入 <code>payment_mode='demo'</code>，订单详情、后台列表与文档均标注“模拟”。真实支付必须走服务端回调，绝不接受客户端直接标记已支付。</p>
+        </div>
+      </div>
+      <table>
+        <thead><tr><th>订单状态</th><th>允许动作</th><th>库存</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><span class="badge warn">待付款</span></td><td>演示支付 / 取消</td><td>下单已扣减</td><td>取消即回补；否则等待支付</td></tr>
+          <tr><td><span class="badge info">待发货</span></td><td>后台登记物流</td><td>已占用</td><td>仅服务端发货接口可推进</td></tr>
+          <tr><td><span class="badge info">已发货</span></td><td>查看物流 / 确认收货</td><td>已占用</td><td>物流为商家登记信息</td></tr>
+          <tr><td><span class="badge green">已完成</span></td><td>申请售后 / 查看反馈</td><td>已占用</td><td>售后每单一条</td></tr>
+          <tr><td><span class="badge">已取消</span></td><td>查看</td><td>已释放</td><td>不可再支付或确认</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="doc-section" id="inquiry-flow">
+      <div class="section-kicker">05 / INQUIRY FLOW</div>
+      <h2 class="doc-title">企业询价支流程</h2>
+      <p>企业采购是小程序中一个独立入口，提交后不生成零售订单，而是生成企业询价并进入企业 CRM。报价与交付由茶顾问跟进。</p>
+      <div class="flow">
+        <div class="flow-step"><span class="no">01</span><strong>独立入口</strong><small>首页企业采购卡片 / 我的页入口</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="no">02</span><strong>企业需求表单</strong><small>企业、联系人、类型、意向商品、数量、预算、交期</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="no">03</span><strong>幂等提交</strong><small>client_token；失败重试不产生重复询价</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step dark"><span class="no">04</span><strong>企业 / 联系人 Upsert</strong><small>按企业名 + 手机号复用；关联当前个人客户</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="no">05</span><strong>后台询价单</strong><small>状态流转 + 跟进记录进入企业 CRM</small></div>
+      </div>
+      <div class="flow">
+        <div class="flow-step"><span class="no">A</span><strong>新询价</strong><small>待分配 / 待联系</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="no">B</span><strong>已联系</strong><small>电话 / 微信确认需求</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="no">C</span><strong>已报价</strong><small>人工报价；后续可扩展多版本 PDF</small></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step"><span class="no">D</span><strong>已成交 / 已流失</strong><small>转入线下交付或关闭</small></div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h4>自动建档规则</h4>
+          <ul class="small">
+            <li>企业名去空格后作为 <code>name_key</code>，同名复用企业档案。</li>
+            <li>同一企业下以手机号复用联系人；首次创建的联系人为主联系人。</li>
+            <li>联系人 <code>user_id</code> 为空时，绑定提交询价的访客。</li>
+            <li>询价保存提交时的联系人姓名 / 手机号快照。</li>
+            <li>后续跟进写企业 CRM 记录，并更新询价状态。</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>与个人零售的关系</h4>
+          <p class="small">个人访客可以先买零售茶，再提交企业询价；后台个人档案会展示“关联企业联系人”。企业联系人也可以继续用同一访客身份零售下单。两类客户档案不合并成一张表，只通过 <code>contact.user_id</code> 建立可解释的关联。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="admin">
+      <div class="section-kicker">06 / ADMIN</div>
+      <h2 class="doc-title">后台菜单与用户角色</h2>
+      <p>后台导航按“先商城运营、后客户 CRM”的顺序组织。运营专员看不到 CRM 菜单；即使直接调用接口，服务端也会返回 403。</p>
+      <div class="menu-tree">
+        <div>茶韵山林 · 运营中台</div>
+        <div class="muted">├─ 概览（今日订单 / 成交额 / 待发货 / 售后 / 询价 / 低库存）</div>
+        <div class="muted">├─ 商城运营</div>
+        <div>│&nbsp;&nbsp;├─ 商品管理 <span class="muted">（商品 / 规格 / 价格 / 上下架 / 首页精选）</span></div>
+        <div>│&nbsp;&nbsp;├─ 库存管理 <span class="muted">（SKU 库存 / 预警 / 流水 / 快速调整）</span></div>
+        <div>│&nbsp;&nbsp;└─ 首页内容 <span class="muted">（轮播、排序、跳转、启用）</span></div>
+        <div class="muted">├─ 交易履约</div>
+        <div>│&nbsp;&nbsp;├─ 订单管理 <span class="muted">（用户 / 快照 / 支付 / 发货 / 物流）</span></div>
+        <div>│&nbsp;&nbsp;├─ 售后管理 <span class="muted">（处理状态 / 商家反馈）</span></div>
+        <div>│&nbsp;&nbsp;└─ 询价单 <span class="muted">（企业需求 / 状态流转 / 跟进记录）</span></div>
+        <div class="muted">└─ 客户 CRM <span class="badge gold">仅 super</span></div>
+        <div>&nbsp;&nbsp;&nbsp;├─ 个人客户 <span class="muted">（自动关联订单 / 标签 / 备注 / 服务记录）</span></div>
+        <div>&nbsp;&nbsp;&nbsp;└─ 企业客户 <span class="muted">（企业 / 联系人 / 关联个人客户 / 询价 / 跟进）</span></div>
+      </div>
+      <table>
+        <thead><tr><th>角色</th><th>可见菜单</th><th>受限能力</th><th>演示账号</th></tr></thead>
+        <tbody>
+          <tr><td>运营专员 operator</td><td>概览、商品、库存、首页、订单、售后、询价</td><td>个人 / 企业 CRM 接口 403</td><td><code>ops / Shanlin@Tea2026</code></td></tr>
+          <tr><td>超级管理员 super</td><td>全部菜单</td><td>无（演示版不开放管理员账号自助管理）</td><td><code>admin / Shanlin@Tea2026</code></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="doc-section" id="data">
+      <div class="section-kicker">07 / DATA MODEL</div>
+      <h2 class="doc-title">最小数据结构</h2>
+      <p>金额统一使用整数分；时间使用 ISO 字符串；订单与询价保存必要的业务快照，避免后台改价 / 改名污染历史记录。</p>
+      <h3>零售域</h3>
+      <table>
+        <thead><tr><th>表</th><th>关键字段</th><th>关系 / 约束</th></tr></thead>
+        <tbody>
+          <tr><td><code>users</code></td><td>id, nickname, phone, tags, remark, source, created_at, last_seen_at</td><td>设备访客 / 演示客户；同一次会话复用同一 user</td></tr>
+          <tr><td><code>addresses</code></td><td>id, user_id, receiver, phone, province, city, district, detail, is_default</td><td>user 1—N；下单时复制到订单快照</td></tr>
+          <tr><td><code>categories</code></td><td>id, name, slug, icon_url, sort, is_active</td><td>生普 / 熟普 / 古树红茶 / 古树白茶 / 茶具 / 节礼</td></tr>
+          <tr><td><code>products</code></td><td>id, category_id, name, subtitle, description, cover_url, images, status, is_featured, sort, sales_count</td><td>status = on / off</td></tr>
+          <tr><td><code>skus</code></td><td>id, product_id, name, sku_code, price_cents, market_price_cents, stock, stock_warn, status</td><td>product 1—N；库存非负</td></tr>
+          <tr><td><code>carts</code></td><td>id, user_id, sku_id, qty</td><td>UNIQUE(user_id, sku_id)；qty 1–99</td></tr>
+          <tr><td><code>orders</code></td><td>id, order_no, user_id, status, payment_status, payment_mode, subtotal_cents, freight_cents, total_cents, receiver / phone / 省市区 / detail, remark, client_token, 各时间戳</td><td>UNIQUE(user_id, client_token) 幂等；地址快照</td></tr>
+          <tr><td><code>order_items</code></td><td>id, order_id, product_id, sku_id, product_name, sku_name, image_url, unit_price_cents, qty, subtotal_cents</td><td>下单快照；不随商品改名 / 改价变化</td></tr>
+          <tr><td><code>shipments</code></td><td>id, order_id, company, company_code, tracking_no, note</td><td>UNIQUE(order_id)；后台登记</td></tr>
+          <tr><td><code>after_sales</code></td><td>id, order_id, user_id, type, reason, description, status, merchant_reply</td><td>UNIQUE(order_id) 每单一条</td></tr>
+          <tr><td><code>stock_movements</code></td><td>id, sku_id, order_id, delta, reason, balance_after, note</td><td>下单 / 取消 / 后台调整 / 初始入库全留痕</td></tr>
+        </tbody>
+      </table>
+
+      <h3>企业与 CRM 域</h3>
+      <table>
+        <thead><tr><th>表</th><th>关键字段</th><th>关系 / 约束</th></tr></thead>
+        <tbody>
+          <tr><td><code>enterprises</code></td><td>id, name, name_key, level, industry, address, tags, remark</td><td>UNIQUE(name_key)；企业 1—N 联系人 / 询价</td></tr>
+          <tr><td><code>enterprise_contacts</code></td><td>id, enterprise_id, user_id, name, title, phone, email, wechat, is_primary</td><td>UNIQUE(enterprise_id, phone)；user_id 可空，关联个人客户</td></tr>
+          <tr><td><code>inquiries</code></td><td>id, inquiry_no, enterprise_id, contact_id, user_id, type, quantity_text, budget_cents, expected_date, message, status, contact_name, contact_phone, client_token</td><td>UNIQUE(client_token) 幂等；提交时保存联系人快照</td></tr>
+          <tr><td><code>inquiry_items</code></td><td>id, inquiry_id, product_id, product_name, spec_text, qty</td><td>inquiry 1—N 意向商品</td></tr>
+          <tr><td><code>crm_records</code></td><td>id, subject_type, subject_id, type, content, admin_id</td><td>subject_type = personal / enterprise；多态服务记录</td></tr>
+        </tbody>
+      </table>
+
+      <h3>后台与运营内容</h3>
+      <table>
+        <thead><tr><th>表</th><th>关键字段</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>admin_users</code></td><td>id, username, password_hash, salt, display_name, role, last_login_at</td><td>scrypt 哈希；角色 super / operator</td></tr>
+          <tr><td><code>sessions</code></td><td>id, token_hash, kind, user_id, admin_id, expires_at</td><td>用户与管理员会话统一管理；只存 token 哈希</td></tr>
+          <tr><td><code>banners</code></td><td>id, title, subtitle, image_url, link_type, link_value, sort, enabled</td><td>首页内容；link_type = none / product / category / inquiry</td></tr>
+          <tr><td><code>meta</code></td><td>key, value</td><td>种子版本与演示数据标记</td></tr>
+        </tbody>
+      </table>
+      <div class="callout"><strong>关系摘要：</strong>users 1—N addresses / carts / orders；orders 1—N order_items，1—1 shipments，1—1 after_sales；enterprises 1—N enterprise_contacts / inquiries；enterprise_contacts 0..1—1 users；crm_records 通过 subject_type + subject_id 同时服务个人与企业。</div>
+    </section>
+
+    <section class="doc-section" id="rules">
+      <div class="section-kicker">08 / RULES</div>
+      <h2 class="doc-title">关键业务规则</h2>
+      <h3>服务端计价与订单快照</h3>
+      <p>结算预览与下单都只接收 <code>sku_id + qty</code> 或购物车行 ID，不接收客户端价格。服务端从 <code>skus.price_cents</code> 重新计算，满 ¥299 包邮，否则运费 ¥12；下单时写入商品名、规格名、图片、成交单价与收货地址快照。后台之后改价 / 改名不影响历史订单。</p>
+
+      <h3>库存扣减与并发防超卖</h3>
+      <ul>
+        <li>下单事务使用 <code>BEGIN IMMEDIATE</code>，在同一事务内完成幂等检查、库存判断、扣减、订单与明细写入、库存流水与购物车清理。</li>
+        <li>扣减条件更新：<code>UPDATE skus SET stock = stock - ? WHERE id = ? AND stock &gt;= ? AND status = 'on'</code>，检查 <code>changes === 1</code>；任一 SKU 失败整单回滚。</li>
+        <li>取消待付款订单用条件更新 <code>status = 'cancelled'</code>，只有成功推进状态的事务才回补库存，重复取消不会重复释放。</li>
+        <li>订单唯一约束 <code>(user_id, client_token)</code> 保证重复点击 / 并发重复提交只生成一单；命中唯一冲突时返回已存在订单。</li>
+        <li>本机演示为单进程同步 SQLite；单进程下写入天然串行，条件更新 + 事务 + 唯一索引仍保证多进程 / 并发客户端下不超卖。</li>
+      </ul>
+      <div class="callout green"><strong>验收证据：</strong>自动化测试用 20 个并发请求抢 2 件库存，恰好 2 单成功、库存归零、其余返回 409；同一 client_token 并发 5 次只生成 1 单并只扣 1 件库存。</div>
+
+      <h3>演示支付与真实支付</h3>
+      <p>演示支付由用户主动确认，服务端写入 <code>payment_mode='demo'</code> 与 <code>payment_status='paid'</code>，所有界面明确标注“模拟”。真实微信支付必须由服务端支付回调确认，客户端不得直接改支付状态；当前版本明确不接商户号、不产生真实扣款。</p>
+
+      <h3>身份、权限与隐私</h3>
+      <ul>
+        <li>小程序使用持久化设备访客 token，服务端只存 SHA-256 哈希；所有地址 / 订单 / 购物车按当前 user_id 过滤，跨用户读取返回 404。</li>
+        <li>后台密码 scrypt + salt，会话存库、7 天过期，Bearer token；登录失败限流。运营专员访问 CRM 返回 403。</li>
+        <li>演示地址与手机号仅保存在本机 SQLite；正式上线需隐私政策、用户授权与数据合规，并接入 <code>wx.login</code> + code2Session + 手机号验证。</li>
+      </ul>
+
+      <h3>持久化与可追溯</h3>
+      <p>SQLite 文件落在 <code>data/tea.db</code>，刷新与重启后订单、访客会话、CRM 标签与记录仍在。库存变动、询价跟进、售后反馈均可在后台查看；演示订单与演示 CRM 数据在首次启动时生成。</p>
+    </section>
+
+    <section class="doc-section" id="questions">
+      <div class="section-kicker">09 / OPEN QUESTIONS</div>
+      <h2 class="doc-title">3 个待确认问题</h2>
+      <p>以下问题需要业务方在正式开发前确认；当前演示版给出了可运行的默认方案。</p>
+      <div class="question">
+        <div class="question-no">壹</div>
+        <div>
+          <h4>待付款订单的自动取消时限与库存释放策略？</h4>
+          <p><strong>当前方案：</strong>下单即扣减库存；待付款可手动取消并释放库存，不实现超时任务。</p>
+          <p><strong>建议：</strong>接入真实支付后增加 15 分钟超时自动取消 + 定时任务 / 延迟队列；支付回调与取消任务通过条件更新竞争，先到者生效。</p>
+          <p><strong>影响：</strong>促销期库存周转、热门 SKU 是否被长期占用、客服是否需要人工关单。</p>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-no">贰</div>
+        <div>
+          <h4>企业联系人的身份验证与归属规则？</h4>
+          <p><strong>当前方案：</strong>按“企业名 + 手机号”去重复用；提交询价的访客自动绑定联系人；后台可手动绑定个人客户。未做短信验证。</p>
+          <p><strong>建议：</strong>正式版增加手机号 OTP；明确一人是否可关联多个企业、一个企业是否允许多个主联系人、离职联系人如何停用与移交。</p>
+          <p><strong>影响：</strong>同一人零售 + 企业采购的关联可信度、企业资料被冒用风险、销售归属与跟进责任。</p>
+        </div>
+      </div>
+      <div class="question">
+        <div class="question-no">叁</div>
+        <div>
+          <h4>正式售后、退款、发票与运费规则？</h4>
+          <p><strong>当前方案：</strong>演示支付无真实退款；售后只记录处理结果与商家文字反馈；满 ¥299 包邮，否则 ¥12；不开发票。</p>
+          <p><strong>建议：</strong>确认退款原路返回 / 线下转账、运费承担方、拆单部分退款、发票主体与税率、企业节礼定制的起订量与交期违约规则。</p>
+          <p><strong>影响：</strong>财务对账、售后客服流程、企业采购合同与合规。</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="order">
+      <div class="section-kicker">10 / SEQUENCE</div>
+      <h2 class="doc-title">实施顺序</h2>
+      <div class="card">
+        <div class="phase"><div class="phase-no">P0-1</div><div><h4>工程与数据底座</h4><p>原生小程序骨架、Node 零依赖服务、SQLite schema、种子商品与品牌图片资产、后台静态入口。</p></div></div>
+        <div class="phase"><div class="phase-no">P0-2</div><div><h4>C 端商品与购物车</h4><p>首页、分类/搜索、商品详情与规格弹层、购物车增删改、访客会话、购物车角标。</p></div></div>
+        <div class="phase"><div class="phase-no">P0-3</div><div><h4>订单、库存与演示支付</h4><p>结算预览、地址、下单事务、快照、幂等、演示支付、取消释放、物流查看、确认收货、售后。</p></div></div>
+        <div class="phase"><div class="phase-no">P0-4</div><div><h4>运营后台</h4><p>登录 / 角色、概览、商品与规格、库存流水、订单发货、售后处理、首页轮播。</p></div></div>
+        <div class="phase"><div class="phase-no">P0-5</div><div><h4>个人与企业 CRM</h4><p>个人客户自动关联、标签 / 备注 / 服务记录；企业 / 联系人 / 关联个人客户；企业询价与状态跟进。</p></div></div>
+        <div class="phase"><div class="phase-no">P1</div><div><h4>验证与交付</h4><p>API 自动化测试、并发 / 幂等 / 隔离 / 持久化验证、后台浏览器 E2E、小程序静态校验、README 与演示文档。</p></div></div>
+        <div class="phase"><div class="phase-no">LATER</div><div><h4>后续扩展</h4><p>真实微信登录与支付回调、超时自动取消、多版本 PDF 报价、对象存储图片上传、短信 / 企业微信通知、发票与退款。</p></div></div>
+      </div>
+    </section>
+
+    <section class="doc-section" id="acceptance">
+      <div class="section-kicker">11 / ACCEPTANCE</div>
+      <h2 class="doc-title">验收对照表</h2>
+      <table class="acceptance">
+        <thead><tr><th>要求</th><th>实现位置</th><th>状态</th></tr></thead>
+        <tbody>
+          <tr><td>产品规划 HTML：主流程、询价支流程、菜单角色、数据结构、3 问、实施顺序</td><td>本文件</td><td class="tick">✓</td></tr>
+          <tr><td>分类、详情、规格、购物车增删与数量</td><td>小程序 home / category / product / cart</td><td class="tick">✓</td></tr>
+          <tr><td>结算展示商品、规格、数量、价格、运费、合计；个人无企业字段</td><td>checkout + <code>POST /api/orders/preview</code></td><td class="tick">✓</td></tr>
+          <tr><td>收货人、电话、地址；服务端校验售价 / 库存；快照；重复提交不重复下单</td><td>address-* + orders 服务 + <code>UNIQUE(user_id, client_token)</code></td><td class="tick">✓</td></tr>
+          <tr><td>演示支付明确标注；待付款 / 待发货 / 已发货 / 已完成 / 已取消</td><td>order-detail / orders + <code>payment_mode='demo'</code></td><td class="tick">✓</td></tr>
+          <tr><td>订单、物流、取消未付款、确认收货、一条售后与商家反馈</td><td>order-detail / aftersale + admin 售后</td><td class="tick">✓</td></tr>
+          <tr><td>不得读取其他用户地址或订单</td><td>所有用户接口按 session user_id 过滤；测试覆盖 404</td><td class="tick">✓</td></tr>
+          <tr><td>管理员登录 / 服务端权限保护</td><td><code>/admin</code> + scrypt + 会话 + 角色守卫</td><td class="tick">✓</td></tr>
+          <tr><td>商品编辑、上下架、规格库存；后台变更被客户端读取</td><td>admin products / inventory + 公共 catalog API</td><td class="tick">✓</td></tr>
+          <tr><td>订单列表展示用户 / 商品规格 / 金额 / 付款 / 履约；登记物流；售后处理</td><td>admin orders / aftersales</td><td class="tick">✓</td></tr>
+          <tr><td>库存扣减 / 取消释放 / 并发防超卖说明</td><td>条件更新 + 事务 + 唯一索引；本文第 8 节 + 测试</td><td class="tick">✓</td></tr>
+          <tr><td>个人 CRM 自动关联同一用户订单、标签、备注、服务记录</td><td>users + crm_records + admin customers</td><td class="tick">✓</td></tr>
+          <tr><td>企业 CRM：企业、联系人、联系方式、询价内容、跟进状态</td><td>enterprises / contacts / inquiries + admin 页面</td><td class="tick">✓</td></tr>
+          <tr><td>独立企业询价表单；提交后可在后台找到</td><td>小程序 inquiry + admin inquiries</td><td class="tick">✓</td></tr>
+          <tr><td>同一人零售 + 企业联系人的关联说明</td><td><code>enterprise_contacts.user_id</code> + 双向展示</td><td class="tick">✓</td></tr>
+          <tr><td>访客会话演示与局限说明、数据持久化</td><td>设备 token + SQLite + README</td><td class="tick">✓</td></tr>
+        </tbody>
+      </table>
+      <div class="callout warn"><strong>演示边界：</strong>当前小程序使用设备访客会话，不是微信授权；演示支付不产生真实扣款；小程序已在微信开发者工具模拟器中走查主要页面，导入时使用游客模式（或自己的测试号）并关闭合法域名校验。正式上线前需完成登录、支付、隐私、备案与 HTTPS 域名等接入。</div>
+    </section>
+  </main>
+</div>
+
+<footer class="footer">
+  <strong>茶韵山林 · 产品规划</strong><br>
+  客来茶当酒，韵满山林古树茶。本文档与演示系统同期交付，用于说明业务边界、最小数据模型与实施顺序；所有演示数据与图片仅用于本地演示。
+</footer>
+</body>
+</html>

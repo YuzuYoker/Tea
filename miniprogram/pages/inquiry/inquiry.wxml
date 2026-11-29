@@ -1,0 +1,105 @@
+<view class="page inquiry-page">
+  <view class="inquiry-hero">
+    <text class="hero-kicker">企业采购 · 节礼定制</text>
+    <text class="hero-title">把一山茶意，认真送到</text>
+    <text class="hero-desc">这是独立于个人零售订单的企业询价入口。提交后会生成企业询价单，进入企业 CRM 由茶顾问跟进；不会替代或混入普通零售订单。</text>
+    <view class="hero-tags">
+      <text class="hero-tag">批量采购</text>
+      <text class="hero-tag">企业礼赠</text>
+      <text class="hero-tag">专属定制</text>
+    </view>
+  </view>
+
+  <view wx:if="{{linkedEnterprises.length}}" class="linked-hint">
+    当前访客已关联企业：{{linkedEnterprises[0].enterpriseName}}。提交新询价后仍会按企业名称建立/复用企业档案。
+  </view>
+
+  <view class="card form-card">
+    <view class="section-kicker">企业信息</view>
+    <view class="form-field">
+      <text class="form-label"><text class="required">*</text> 企业名称</text>
+      <input class="input" value="{{form.enterpriseName}}" data-field="enterpriseName" maxlength="100" placeholder="如：昆明云岭文旅有限公司" placeholder-class="input-placeholder" bindinput="onFieldInput" />
+    </view>
+    <view class="two-col">
+      <view class="form-field">
+        <text class="form-label"><text class="required">*</text> 联系人</text>
+        <input class="input" value="{{form.contactName}}" data-field="contactName" maxlength="30" placeholder="联系人姓名" placeholder-class="input-placeholder" bindinput="onFieldInput" />
+      </view>
+      <view class="form-field">
+        <text class="form-label"><text class="required">*</text> 手机号</text>
+        <input class="input" type="number" value="{{form.phone}}" data-field="phone" maxlength="11" placeholder="联系电话" placeholder-class="input-placeholder" bindinput="onFieldInput" />
+      </view>
+    </view>
+    <view class="form-field">
+      <text class="form-label">邮箱</text>
+      <input class="input" value="{{form.email}}" data-field="email" maxlength="100" placeholder="可选，用于接收报价与样品信息" placeholder-class="input-placeholder" bindinput="onFieldInput" />
+    </view>
+
+    <view class="section-kicker section-gap">采购类型</view>
+    <view class="type-grid">
+      <view
+        wx:for="{{types}}"
+        wx:key="key"
+        class="type-card {{form.type === item.key ? 'is-active' : ''}}"
+        data-key="{{item.key}}"
+        bindtap="onTypeTap"
+      >
+        <text class="type-label">{{item.label}}</text>
+        <text class="type-desc">{{item.desc}}</text>
+      </view>
+    </view>
+
+    <view class="section-kicker section-gap">意向茶品 <text class="optional">（可多选）</text></view>
+    <view wx:if="{{productsLoading}}" class="loading small-loading"><view class="spinner"></view><text>正在取茶品…</text></view>
+    <view wx:else class="product-chips">
+      <view
+        wx:for="{{products}}"
+        wx:key="id"
+        class="product-chip {{item.selected ? 'is-active' : ''}}"
+        data-id="{{item.id}}"
+        bindtap="onProductTap"
+      >
+        <text>{{item.name}}</text>
+        <text wx:if="{{item.selected}}" class="chip-check">✓</text>
+      </view>
+    </view>
+    <text class="field-hint">{{selectionHint}}</text>
+
+    <view class="two-col section-gap">
+      <view class="form-field">
+        <text class="form-label">预计数量</text>
+        <input class="input" value="{{form.quantityText}}" data-field="quantityText" maxlength="100" placeholder="如 200 份 / 50 饼" placeholder-class="input-placeholder" bindinput="onFieldInput" />
+      </view>
+      <view class="form-field">
+        <text class="form-label">预算（元）</text>
+        <input class="input" type="digit" value="{{form.budget}}" data-field="budget" placeholder="可选" placeholder-class="input-placeholder" bindinput="onFieldInput" />
+      </view>
+    </view>
+
+    <view class="form-field">
+      <text class="form-label">期望交期</text>
+      <picker mode="date" start="{{today}}" value="{{form.expectedDate}}" bindchange="onDateChange">
+        <view class="picker-row">
+          <text class="{{form.expectedDate ? '' : 'placeholder'}}">{{form.expectedDate || '请选择期望交期'}}</text>
+          <text class="picker-arrow">›</text>
+        </view>
+      </picker>
+    </view>
+
+    <view class="form-field">
+      <text class="form-label">需求说明</text>
+      <textarea class="textarea" value="{{form.message}}" data-field="message" maxlength="1000" placeholder="采购场景、定制要求、交付地址、是否需要寄样等" placeholder-class="input-placeholder" bindinput="onFieldInput" />
+    </view>
+
+    <view class="form-tip">
+      提交后进入企业 CRM：后台会建立/复用企业档案与联系人，并生成一条询价单。正式版可扩展多版本 PDF 报价与短信验证。
+    </view>
+  </view>
+
+  <view class="inquiry-bottom-space"></view>
+  <view class="fixed-bar submit-bar">
+    <button class="btn btn-primary btn-block" bindtap="onSubmit" disabled="{{submitting}}">
+      {{submitting ? '正在提交…' : '提交企业询价'}}
+    </button>
+  </view>
+</view>

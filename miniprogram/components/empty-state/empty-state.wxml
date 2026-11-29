@@ -1,0 +1,6 @@
+<view class="empty-state">
+  <view class="empty-mark">{{mark}}</view>
+  <text class="empty-title">{{title}}</text>
+  <text wx:if="{{description}}" class="empty-desc">{{description}}</text>
+  <view wx:if="{{actionText}}" class="btn btn-ghost btn-sm empty-action" bindtap="onAction">{{actionText}}</view>
+</view>

@@ -1,0 +1,213 @@
+.spec-layer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+}
+
+.spec-mask {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: rgba(16, 28, 20, 0.52);
+  animation: fadeMask 0.2s ease-out;
+}
+
+.spec-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 32rpx 32rpx 24rpx;
+  border-radius: 32rpx 32rpx 0 0;
+  background: #fffdf8;
+  box-shadow: 0 -20rpx 60rpx rgba(20, 36, 26, 0.2);
+  animation: slideUp 0.24s ease-out;
+}
+
+.sheet-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+.sheet-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.eyebrow {
+  font-size: 20rpx;
+  color: #a49a89;
+  letter-spacing: 4rpx;
+}
+
+.sheet-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #1f2a24;
+}
+
+.close {
+  width: 56rpx;
+  height: 56rpx;
+  border-radius: 50%;
+  background: #f0e9dd;
+  color: #7c7468;
+  font-size: 34rpx;
+  line-height: 52rpx;
+  text-align: center;
+}
+
+.price-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin: 22rpx 0 26rpx;
+}
+
+.price {
+  color: #2f5a44;
+  font-size: 44rpx;
+  font-weight: 700;
+}
+
+.stock {
+  font-size: 22rpx;
+  color: #9b9181;
+}
+
+.spec-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.spec-chip {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 16rpx 26rpx;
+  border-radius: 14rpx;
+  background: #f7f3ec;
+  border: 1rpx solid #e6ddcf;
+  font-size: 25rpx;
+  color: #45544a;
+}
+
+.spec-chip.is-active {
+  background: #e7efe8;
+  border-color: #2f5a44;
+  color: #23402e;
+  font-weight: 700;
+}
+
+.spec-chip.is-disabled {
+  color: #b8ae9d;
+  text-decoration: line-through;
+  opacity: 0.55;
+}
+
+.chip-note {
+  font-size: 18rpx;
+  color: #b34332;
+  text-decoration: none;
+}
+
+.qty-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 34rpx 0 30rpx;
+  padding-top: 24rpx;
+  border-top: 1rpx solid #e6ddcf;
+}
+
+.qty-label {
+  font-size: 26rpx;
+  color: #45544a;
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 2rpx;
+  background: #f7f3ec;
+  border-radius: 12rpx;
+  padding: 4rpx;
+}
+
+.step-btn {
+  width: 60rpx;
+  height: 56rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30rpx;
+  color: #23402e;
+}
+
+.step-btn.is-disabled {
+  color: #c9c0b2;
+}
+
+.step-value {
+  min-width: 64rpx;
+  text-align: center;
+  font-size: 27rpx;
+  font-weight: 600;
+}
+
+.confirm-btn {
+  margin-top: 8rpx;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+@keyframes fadeMask {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.confirm-btn {
+  width: 100%;
+  height: 84rpx;
+  margin-top: 8rpx;
+  border: none;
+  border-radius: 42rpx;
+  background: linear-gradient(135deg, #2f5a44, #23402e);
+  color: #fbf2de;
+  font-size: 28rpx;
+  font-weight: 600;
+  line-height: 84rpx;
+  text-align: center;
+  box-shadow: 0 12rpx 28rpx rgba(35, 64, 46, 0.22);
+}
+
+.confirm-btn::after {
+  border: none;
+}
+
+/* Same built-in 184px width override as app.wxss: the doubled class outranks
+   WeChat's wx-button:not([size=mini]) rule so the sheet keeps a full-width CTA. */
+.confirm-btn.confirm-btn {
+  width: 100%;
+}
+
+.confirm-btn[disabled] {
+  opacity: 0.42;
+  box-shadow: none;
+}
+
+.safe-bottom {
+  height: env(safe-area-inset-bottom);
+}

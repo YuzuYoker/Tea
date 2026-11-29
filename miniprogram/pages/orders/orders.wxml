@@ -1,0 +1,109 @@
+<view class="page orders-page">
+  <scroll-view class="tabs-scroll" scroll-x enhanced show-scrollbar="{{false}}">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="order-tab {{status === item.key ? 'is-active' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="onTabTap"
+    >
+      <text>{{item.label}}</text>
+      <text wx:if="{{item.count}}" class="tab-count">{{item.count}}</text>
+    </view>
+  </scroll-view>
+
+  <view wx:if="{{loading}}" class="loading"><view class="spinner"></view><text>正在翻找订单…</text></view>
+
+  <view wx:elif="{{error}}" class="error-state">
+    <view class="error-mark">!</view>
+    <view class="title">订单暂时取不到</view>
+    <view class="desc">{{error}}</view>
+    <view class="btn btn-primary btn-sm" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <block wx:elif="{{orders.length}}">
+    <view class="order-list pad">
+      <view wx:for="{{orders}}" wx:key="id" class="order-card">
+        <view class="order-head">
+          <text class="order-no">{{item.orderNo}}</text>
+          <text class="badge badge-{{item.statusTone}}">{{item.statusLabel}}</text>
+        </view>
+
+        <view class="order-body" data-id="{{item.id}}" bindtap="onOrderTap">
+          <view class="thumb-strip">
+            <image wx:for="{{item.items}}" wx:for-item="thumb" wx:key="key" class="order-thumb" src="{{thumb.cover}}" mode="aspectFill" />
+          </view>
+          <view class="order-summary">
+            <text class="summary-title">{{item.items[0].productName || '茶品订单'}}</text>
+            <text class="summary-sub">{{item.thumbText}} · 演示订单</text>
+            <view class="summary-total">
+              <text class="total-label">实付 / 应付</text>
+              <text class="total-value">{{item.totalText}}</text>
+            </view>
+          </view>
+        </view>
+
+        <view class="order-meta">
+          <text>{{item.createdText}}</text>
+          <text wx:if="{{item.paymentMode === 'demo'}}" class="meta-demo">演示支付</text>
+          <text wx:if="{{item.aftersaleLabel}}" class="meta-aftersale">售后：{{item.aftersaleLabel}}</text>
+        </view>
+
+        <view class="order-actions">
+          <button
+            wx:if="{{item.status === 'pending_payment'}}"
+            class="btn btn-ghost btn-xs"
+            data-id="{{item.id}}"
+            data-action="cancel"
+            catchtap="onAction"
+          >取消订单</button>
+          <button
+            wx:if="{{item.status === 'pending_payment'}}"
+            class="btn btn-primary btn-xs"
+            data-id="{{item.id}}"
+            data-action="pay"
+            catchtap="onAction"
+          >立即支付（演示）</button>
+          <button
+            wx:if="{{item.status === 'shipped'}}"
+            class="btn btn-primary btn-xs"
+            data-id="{{item.id}}"
+            data-action="confirm"
+            catchtap="onAction"
+          >确认收货</button>
+          <button
+            wx:if="{{item.status === 'completed' && !item.aftersaleStatus}}"
+            class="btn btn-ghost btn-xs"
+            data-id="{{item.id}}"
+            data-action="aftersale"
+            catchtap="onAction"
+          >申请售后</button>
+          <button
+            wx:if="{{item.status === 'completed' && item.aftersaleStatus}}"
+            class="btn btn-ghost btn-xs"
+            data-id="{{item.id}}"
+            data-action="aftersale"
+            catchtap="onAction"
+          >查看售后</button>
+          <button
+            class="btn btn-ghost btn-xs"
+            data-id="{{item.id}}"
+            data-action="detail"
+            catchtap="onAction"
+          >查看详情</button>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{loadingMore}}" class="loading"><view class="spinner"></view><text>再取一页…</text></view>
+    <view wx:elif="{{!hasMore}}" class="list-end">— 没有更多订单了 —</view>
+    <view class="bottom-space"></view>
+  </block>
+
+  <empty-state
+    wx:else
+    title="{{status === 'all' ? '还没有订单' : '这个状态下没有订单'}}"
+    description="挑一泡喜欢的古树茶，从一杯茶开始。"
+    action-text="去逛逛"
+    bind:action="onGoShopping"
+  />
+</view>

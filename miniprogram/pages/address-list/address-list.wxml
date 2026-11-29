@@ -1,0 +1,52 @@
+<view class="page address-page">
+  <view wx:if="{{selectMode}}" class="select-hint">请选择本次订单的收货地址</view>
+
+  <view wx:if="{{loading}}" class="loading"><view class="spinner"></view><text>正在取地址簿…</text></view>
+
+  <view wx:elif="{{error}}" class="error-state">
+    <view class="error-mark">!</view>
+    <view class="title">地址簿暂时打不开</view>
+    <view class="desc">{{error}}</view>
+    <view class="btn btn-primary btn-sm" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <block wx:elif="{{items.length}}">
+    <view class="address-list pad">
+      <view
+        wx:for="{{items}}"
+        wx:key="id"
+        class="address-card card"
+        data-id="{{item.id}}"
+        bindtap="onAddressTap"
+      >
+        <view class="address-main">
+          <view class="address-head">
+            <text class="address-name">{{item.receiver}}</text>
+            <text class="address-phone">{{item.phone}}</text>
+            <text wx:if="{{item.isDefault}}" class="tag tag-gold">默认</text>
+          </view>
+          <text class="address-text">{{item.full}}</text>
+        </view>
+        <view class="address-actions" catchtap="noop">
+          <text wx:if="{{!item.isDefault}}" class="address-action" data-id="{{item.id}}" catchtap="onSetDefault">设为默认</text>
+          <text class="address-action" data-id="{{item.id}}" catchtap="onEdit">编辑</text>
+          <text class="address-action address-delete" data-id="{{item.id}}" catchtap="onDelete">删除</text>
+        </view>
+        <text wx:if="{{selectMode}}" class="select-arrow">›</text>
+      </view>
+    </view>
+    <view class="address-bottom-space"></view>
+  </block>
+
+  <empty-state
+    wx:else
+    title="还没有收货地址"
+    description="新增一个地址，让好茶准确送到你手上。"
+    action-text="新增地址"
+    bind:action="onAdd"
+  />
+
+  <view class="fixed-bar add-bar">
+    <button class="btn btn-primary btn-block" bindtap="onAdd">＋ 新增收货地址</button>
+  </view>
+</view>

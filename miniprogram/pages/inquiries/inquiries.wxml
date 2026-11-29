@@ -1,0 +1,72 @@
+<view class="page inquiries-page">
+  <view class="inquiry-hero">
+    <text class="hero-kicker">企业采购 · 询价记录</text>
+    <text class="hero-title">我的询价</text>
+    <text class="hero-desc">提交后进入企业 CRM，由茶顾问跟进；状态变化会同步显示在这里。</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading"><view class="spinner"></view><text>正在整理询价单…</text></view>
+
+  <view wx:elif="{{error}}" class="error-state">
+    <view class="error-mark">!</view>
+    <view class="title">询价单暂时取不到</view>
+    <view class="desc">{{error}}</view>
+    <view class="btn btn-primary btn-sm" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <block wx:elif="{{items.length}}">
+    <view class="inquiry-list pad">
+      <view wx:for="{{items}}" wx:key="id" class="inquiry-card">
+        <view class="inquiry-head">
+          <text class="inquiry-no">{{item.inquiryNo}}</text>
+          <text class="badge badge-{{item.statusTone}}">{{item.statusLabel}}</text>
+        </view>
+
+        <view class="inquiry-enterprise">
+          <text class="enterprise-name">{{item.enterpriseName}}</text>
+          <text class="type-pill">{{item.typeText}}</text>
+        </view>
+
+        <view class="inquiry-facts">
+          <view class="fact-row">
+            <text class="fact-label">采购数量</text>
+            <text class="fact-value">{{item.quantityText || '待沟通'}}</text>
+          </view>
+          <view class="fact-row">
+            <text class="fact-label">预算</text>
+            <text class="fact-value">{{item.budgetText}}</text>
+          </view>
+          <view class="fact-row">
+            <text class="fact-label">期望交期</text>
+            <text class="fact-value">{{item.expectedDate || '待沟通'}}</text>
+          </view>
+          <view class="fact-row">
+            <text class="fact-label">提交时间</text>
+            <text class="fact-value">{{item.createdText}}</text>
+          </view>
+        </view>
+
+        <view wx:if="{{item.items.length}}" class="item-tags">
+          <text wx:for="{{item.items}}" wx:for-item="line" wx:key="key" class="item-tag">{{line.label}}</text>
+        </view>
+
+        <view wx:if="{{item.message}}" class="inquiry-message">
+          <text class="message-label">需求说明</text>
+          <text class="message-text">{{item.message}}</text>
+        </view>
+      </view>
+    </view>
+    <view class="list-end">— 仅显示最近 50 条询价 —</view>
+  </block>
+
+  <empty-state
+    wx:else
+    title="还没有提交过询价"
+    description="批量采购、节礼定制或企业专属需求，都可以从这里发起。"
+    action-text="提交企业询价"
+    bind:action="onGoInquiry"
+  />
+
+  <view class="hint-note">企业询价与个人零售订单是两条独立流程；个人购买仍走购物车结算。</view>
+  <view class="bottom-space"></view>
+</view>

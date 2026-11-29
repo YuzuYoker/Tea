@@ -1,0 +1,62 @@
+{
+  "brand": "茶韵山林",
+  "slogan": "客来茶当酒，韵满山林古树茶",
+  "categories": [
+    { "slug": "shengpu", "name": "生普", "char": "生", "palette": ["#123326", "#2f5a44", "#8fb08a"], "accent": "#d8c28b", "dark": true },
+    { "slug": "shupu", "name": "熟普", "char": "熟", "palette": ["#2a1710", "#5a3620", "#b07a43"], "accent": "#e6cfa1", "dark": true },
+    { "slug": "hongcha", "name": "古树红茶", "char": "红", "palette": ["#3a160f", "#7a3527", "#c98a5a"], "accent": "#f0d7a8", "dark": true },
+    { "slug": "baicha", "name": "古树白茶", "char": "白", "palette": ["#e8e1cf", "#cfc6ab", "#7f8a6e"], "accent": "#3f5138", "dark": false },
+    { "slug": "chaju", "name": "茶具", "char": "器", "palette": ["#222a26", "#4a534a", "#a7a08d"], "accent": "#d8c9a3", "dark": true },
+    { "slug": "jieli", "name": "节礼", "char": "礼", "palette": ["#4a1b18", "#8a3a2a", "#d8b06a"], "accent": "#f3dfae", "dark": true }
+  ],
+  "products": [
+    { "slug": "bingdao-sheng", "name": "冰岛古树生普 2023", "short": "冰岛古树", "note": "2023 · 357g", "category": "shengpu", "vessel": "cake" },
+    { "slug": "xigui-sheng", "name": "昔归古树生普 2022", "short": "昔归古树", "note": "2022 · 357g", "category": "shengpu", "vessel": "cake" },
+    { "slug": "yiwu-sheng", "name": "易武正山生普 2023", "short": "易武正山", "note": "2023 · 357g", "category": "shengpu", "vessel": "cake" },
+    { "slug": "laobanzhang-sheng", "name": "老班章古树生普 2021", "short": "老班章", "note": "2021 · 357g", "category": "shengpu", "vessel": "cake" },
+    { "slug": "menghai-shu", "name": "勐海古树熟普 2022", "short": "勐海熟普", "note": "2022 · 357g", "category": "shupu", "vessel": "cake" },
+    { "slug": "gongting-shu", "name": "宫廷金芽熟普", "short": "宫廷金芽", "note": "云南 · 250g", "category": "shupu", "vessel": "tin" },
+    { "slug": "shu-longzhu", "name": "古树熟普龙珠", "short": "熟普龙珠", "note": "8g × 20颗", "category": "shupu", "vessel": "tin" },
+    { "slug": "fengqing-hong", "name": "凤庆千年古树红茶", "short": "凤庆古红", "note": "云南凤庆 · 100g", "category": "hongcha", "vessel": "canister" },
+    { "slug": "yeshuang-hong", "name": "荒野古树晒红", "short": "荒野晒红", "note": "易武 · 100g", "category": "hongcha", "vessel": "canister" },
+    { "slug": "yueguangbai", "name": "澜沧月光白", "short": "月光白", "note": "澜沧 · 357g", "category": "baicha", "vessel": "cake" },
+    { "slug": "yinzhen-bai", "name": "古树白毫银针", "short": "白毫银针", "note": "云南 · 100g", "category": "baicha", "vessel": "canister" },
+    { "slug": "yinhu", "name": "鹤庆手工银壶", "short": "鹤庆银壶", "note": "手工 · 1把", "category": "chaju", "vessel": "teapot" },
+    { "slug": "zitaohu", "name": "建水紫陶西施壶", "short": "建水紫陶", "note": "手工 · 1把", "category": "chaju", "vessel": "teapot" },
+    { "slug": "gaiwan", "name": "白瓷盖碗三才套装", "short": "白瓷盖碗", "note": "三才 · 1套", "category": "chaju", "vessel": "cup" },
+    { "slug": "mingbei", "name": "手作品茗杯", "short": "手作茗杯", "note": "6只装", "category": "chaju", "vessel": "cup" },
+    { "slug": "siwei-lihe", "name": "四味同馨礼盒", "short": "四味同馨", "note": "生熟红白 · 礼盒", "category": "jieli", "vessel": "gift" },
+    { "slug": "zhongqiu-lihe", "name": "月满山林 · 中秋茶礼", "short": "月满山林", "note": "中秋 · 礼盒", "category": "jieli", "vessel": "gift" },
+    { "slug": "xinchun-lihe", "name": "山野臻选 · 新春茶礼", "short": "山野臻选", "note": "新春 · 礼盒", "category": "jieli", "vessel": "gift" },
+    { "slug": "longzhu-tiyan", "name": "古树龙珠体验装", "short": "古树龙珠", "note": "体验装 · 8g×10", "category": "shengpu", "vessel": "tin" }
+  ],
+  "banners": [
+    {
+      "slug": "banner-hero",
+      "title": "客来茶当酒",
+      "subtitle": "韵满山林古树茶",
+      "tag": "云南古树茶 · 一山一味",
+      "palette": ["#0f2a20", "#20432f", "#6f8b68"],
+      "accent": "#d9c28b",
+      "scene": "mountain"
+    },
+    {
+      "slug": "banner-hong",
+      "title": "山野晒红",
+      "subtitle": "一杯云南古树的暖意",
+      "tag": "古树红茶 · 凤庆千年",
+      "palette": ["#2d120c", "#6e2f21", "#c58a5a"],
+      "accent": "#f0d7a8",
+      "scene": "sun"
+    },
+    {
+      "slug": "banner-gift",
+      "title": "企业节礼定制",
+      "subtitle": "一山一味，礼遇知己",
+      "tag": "批量采购 · 专属礼赠",
+      "palette": ["#3c1514", "#7c3428", "#c9a15e"],
+      "accent": "#f3dfae",
+      "scene": "gift"
+    }
+  ]
+}

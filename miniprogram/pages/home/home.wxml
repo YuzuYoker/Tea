@@ -1,0 +1,141 @@
+<view class="page home">
+  <view class="hero">
+    <view class="hero-top">
+      <image class="hero-logo" src="/images/logo.png" mode="aspectFill" />
+      <view class="hero-copy">
+        <text class="hero-brand">茶韵山林</text>
+        <text class="hero-slogan">{{slogan}}</text>
+      </view>
+      <view class="guest-chip" bindtap="onUserTap">演示访客</view>
+    </view>
+
+    <view class="search-bar">
+      <text class="search-icon">⌕</text>
+      <input
+        class="search-input"
+        value="{{searchValue}}"
+        placeholder="搜一山一味，如 冰岛 / 红茶 / 礼盒"
+        placeholder-class="search-placeholder"
+        confirm-type="search"
+        bindinput="onSearchInput"
+        bindconfirm="onSearch"
+      />
+      <view class="search-go" bindtap="onSearch">搜索</view>
+    </view>
+
+    <view class="hero-facts">
+      <text class="fact">云南古树</text>
+      <text class="fact-dot">·</text>
+      <text class="fact">一山一味</text>
+      <text class="fact-dot">·</text>
+      <text class="fact">演示支付</text>
+    </view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">
+    <view class="spinner"></view>
+    <text>正在沏一壶茶…</text>
+  </view>
+
+  <view wx:elif="{{error}}" class="error-state">
+    <view class="error-mark">!</view>
+    <view class="title">后端的茶炉还没生火</view>
+    <view class="desc">{{error}}</view>
+    <view class="btn btn-primary btn-sm" bindtap="onRetry">重新连接</view>
+  </view>
+
+  <block wx:else>
+    <view wx:if="{{banners.length}}" class="banner-wrap">
+      <swiper
+        class="banner-swiper"
+        autoplay
+        circular
+        interval="4200"
+        duration="520"
+        bindchange="onBannerChange"
+      >
+        <swiper-item wx:for="{{banners}}" wx:key="id">
+          <view class="banner" bindtap="onBannerTap" data-index="{{index}}">
+            <image class="banner-img" src="{{item.imageUrl}}" mode="aspectFill" />
+            <view class="banner-shade"></view>
+            <view class="banner-copy">
+              <text class="banner-kicker">茶韵山林 · 古树茶</text>
+              <text class="banner-title">{{item.title}}</text>
+              <text class="banner-sub">{{item.subtitle}}</text>
+              <view class="banner-rule"></view>
+            </view>
+          </view>
+        </swiper-item>
+      </swiper>
+      <view class="banner-dots">
+        <view
+          wx:for="{{banners}}"
+          wx:key="id"
+          class="banner-dot {{bannerIndex === index ? 'is-active' : ''}}"
+        ></view>
+      </view>
+    </view>
+
+    <view class="pad">
+      <view class="section-head">
+        <view>
+          <view class="section-title">按山野寻茶</view>
+          <text class="section-sub">六大茶类与茶器，一山一味</text>
+        </view>
+        <view class="section-more" bindtap="onAllProducts">全部商品 ›</view>
+      </view>
+      <view class="category-grid">
+        <view
+          wx:for="{{categories}}"
+          wx:key="id"
+          class="category-tile"
+          data-id="{{item.id}}"
+          bindtap="onCategoryTap"
+        >
+          <image class="category-icon" src="{{item.iconUrl}}" mode="aspectFill" />
+          <text class="category-name">{{item.name}}</text>
+          <text class="category-count">{{item.productCount}} 款</text>
+        </view>
+      </view>
+
+      <view class="section-head">
+        <view>
+          <view class="section-title">山野臻选</view>
+          <text class="section-sub">从冰岛到凤庆，挑一泡今日的茶</text>
+        </view>
+        <view class="section-more" bindtap="onAllProducts">更多 ›</view>
+      </view>
+      <view class="product-grid">
+        <view class="product-cell" wx:for="{{featured}}" wx:key="id">
+          <product-card product="{{item}}" />
+        </view>
+      </view>
+
+      <view class="enterprise-card" bindtap="onEnterpriseTap">
+        <view class="enterprise-ornament">礼</view>
+        <view class="enterprise-copy">
+          <text class="enterprise-kicker">企业采购 · 节礼定制</text>
+          <text class="enterprise-title">把一山茶意，送给重要的人</text>
+          <text class="enterprise-desc">批量采购、企业礼赠与专属腰封，提交需求后由顾问跟进。</text>
+        </view>
+        <view class="enterprise-cta">去询价 ›</view>
+      </view>
+
+      <view class="story-card">
+        <view class="story-seal">茶</view>
+        <text class="story-quote">“客来茶当酒，韵满山林古树茶。”</text>
+        <text class="story-text">茶韵山林深耕云南古树茶，从临沧、勐海到易武与凤庆，坚持一山一味、手工制作。这里是小程序演示商城，所有支付均为演示模式，不产生真实扣款。</text>
+        <view class="story-facts">
+          <view><text class="story-num">6</text><text class="story-label">大品类</text></view>
+          <view><text class="story-num">19</text><text class="story-label">款古树茶与器</text></view>
+          <view><text class="story-num">1</text><text class="story-label">份山野心意</text></view>
+        </view>
+      </view>
+
+      <view class="home-foot">
+        <text>茶韵山林 · 云南古树茶</text>
+        <text class="faint">演示小程序 · 数据保存在本地</text>
+      </view>
+    </view>
+  </block>
+</view>

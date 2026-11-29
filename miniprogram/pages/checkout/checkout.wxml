@@ -1,0 +1,105 @@
+<view class="page checkout-page">
+  <view wx:if="{{loading}}" class="loading"><view class="spinner"></view><text>正在核对茶品与运费…</text></view>
+
+  <view wx:elif="{{error}}" class="error-state">
+    <view class="error-mark">!</view>
+    <view class="title">结算暂时无法继续</view>
+    <view class="desc">{{error}}</view>
+    <view class="btn btn-primary btn-sm" bindtap="onRetry">重新加载</view>
+    <view class="btn btn-ghost btn-sm back-home" bindtap="onBackHome">返回首页</view>
+  </view>
+
+  <block wx:else>
+    <view class="address-card card" bindtap="onAddressTap">
+      <view wx:if="{{address}}" class="address-main">
+        <view class="address-head">
+          <text class="address-name">{{address.receiver}}</text>
+          <text class="address-phone">{{address.phone}}</text>
+          <text wx:if="{{address.isDefault}}" class="tag tag-gold">默认</text>
+        </view>
+        <text class="address-text">{{address.full}}</text>
+      </view>
+      <view wx:else class="address-empty">
+        <view class="address-plus">＋</view>
+        <view>
+          <text class="address-empty-title">添加收货地址</text>
+          <text class="address-empty-desc">个人零售订单，无需填写企业资料</text>
+        </view>
+      </view>
+      <text class="address-arrow">›</text>
+    </view>
+
+    <view class="items-card card">
+      <view class="card-caption">
+        <text class="caption-title">本单茶品</text>
+        <text class="caption-count">共 {{itemCount}} 件</text>
+      </view>
+      <view wx:for="{{items}}" wx:key="skuId" class="checkout-item">
+        <image class="item-cover" src="{{item.cover}}" mode="aspectFill" />
+        <view class="item-info">
+          <text class="item-name ellipsis">{{item.productName}}</text>
+          <text class="item-sku">{{item.skuName}}</text>
+          <text wx:if="{{!item.available}}" class="item-invalid">{{item.reason}}</text>
+          <view class="item-bottom">
+            <text class="item-price">{{item.priceText}}</text>
+            <text class="item-qty">× {{item.qty}}</text>
+          </view>
+        </view>
+        <text class="item-subtotal">{{item.subtotalText}}</text>
+      </view>
+    </view>
+
+    <view class="summary-card card">
+      <view class="summary-row">
+        <text>商品小计</text>
+        <text>{{subtotalText}}</text>
+      </view>
+      <view class="summary-row">
+        <text>运费</text>
+        <text>{{freightText}}</text>
+      </view>
+      <view class="summary-row summary-total">
+        <text>应付合计</text>
+        <text class="total-price">{{totalText}}</text>
+      </view>
+      <text class="freight-rule">{{freightRule}}</text>
+    </view>
+
+    <view class="remark-card card">
+      <view class="card-caption"><text class="caption-title">订单备注</text></view>
+      <textarea
+        class="textarea remark-input"
+        value="{{remark}}"
+        maxlength="200"
+        placeholder="如：请用礼袋包装 / 工作日送达"
+        placeholder-class="input-placeholder"
+        bindinput="onRemarkInput"
+      />
+    </view>
+
+    <view class="pay-notice">
+      <view class="notice-seal">演</view>
+      <view class="notice-copy">
+        <text class="notice-title">演示支付</text>
+        <text class="notice-desc">提交订单后在订单详情点击“立即支付（演示）”。仅标记订单已支付，不调用微信支付，不产生任何真实扣款。</text>
+      </view>
+    </view>
+
+    <view class="retail-note">个人零售订单 · 下单时校验库存与售价 · 不出现必填企业字段</view>
+
+    <view wx:if="{{!canSubmit}}" class="invalid-banner">部分商品已失效或库存不足，请返回购物车刷新后再结算。</view>
+
+    <view class="checkout-bottom-space"></view>
+
+    <view class="fixed-bar checkout-bar">
+      <view class="bottom-total">
+        <text class="bottom-label">应付</text>
+        <text class="bottom-price">{{totalText}}</text>
+        <text class="bottom-note">含运费 {{freightText}}</text>
+      </view>
+      <button class="btn btn-primary submit-btn" bindtap="onSubmit" disabled="{{submitting || !canSubmit}}">
+        {{submitting ? '提交中…' : '提交订单'}}
+      </button>
+    </view>
+  </block>
+</view>

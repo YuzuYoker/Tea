@@ -1,0 +1,100 @@
+<view class="page aftersale-page">
+  <view wx:if="{{loading}}" class="loading"><view class="spinner"></view><text>正在查看订单…</text></view>
+
+  <view wx:elif="{{error}}" class="error-state">
+    <view class="error-mark">!</view>
+    <view class="title">暂时无法申请售后</view>
+    <view class="desc">{{error}}</view>
+    <view class="btn btn-primary btn-sm" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <view class="order-brief card">
+      <view class="brief-head">
+        <text class="brief-no">{{order.orderNo}}</text>
+        <text class="badge {{order.paymentMode === 'demo' ? 'badge-gold' : 'badge-muted'}}">{{order.paymentMode === 'demo' ? '演示支付' : '未支付'}}</text>
+      </view>
+      <view class="brief-items">
+        <image wx:for="{{items}}" wx:key="key" class="brief-thumb" src="{{item.cover}}" mode="aspectFill" />
+        <view class="brief-copy">
+          <text class="brief-name">{{items[0].productName}}</text>
+          <text class="brief-sub">共 {{order.itemCount}} 件 · 订单应付 {{totalText}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view wx:if="{{existing}}" class="card existing-card">
+      <view class="existing-head">
+        <view>
+          <text class="section-kicker">已提交售后</text>
+          <text class="existing-type">{{existing.typeLabel}} · {{existing.reason}}</text>
+        </view>
+        <text class="badge badge-{{existing.tone}}">{{existing.statusLabel}}</text>
+      </view>
+      <text wx:if="{{existing.description}}" class="existing-desc">问题描述：{{existing.description}}</text>
+      <view wx:if="{{existing.merchantReply}}" class="merchant-reply">
+        <text class="reply-label">商家反馈</text>
+        <text class="reply-text">{{existing.merchantReply}}</text>
+      </view>
+      <text wx:else class="wait-text">商家还未反馈，请耐心等待。</text>
+      <text class="existing-time">申请时间：{{existing.createdText}}</text>
+      <view class="btn btn-ghost btn-sm back-order" bindtap="onBackOrder">返回订单详情</view>
+    </view>
+
+    <block wx:elif="{{eligible}}">
+      <view class="card form-card">
+        <view class="section-kicker">售后类型</view>
+        <view class="type-grid">
+          <view
+            wx:for="{{types}}"
+            wx:key="key"
+            class="type-chip {{type === item.key ? 'is-active' : ''}}"
+            data-key="{{item.key}}"
+            bindtap="onTypeTap"
+          >{{item.label}}</view>
+        </view>
+
+        <view class="form-field">
+          <text class="form-label"><text class="required">*</text> 售后原因</text>
+          <input
+            class="input"
+            value="{{reason}}"
+            maxlength="100"
+            placeholder="如：茶饼破损 / 口感与预期不符"
+            placeholder-class="input-placeholder"
+            bindinput="onReasonInput"
+          />
+        </view>
+
+        <view class="form-field">
+          <text class="form-label">问题描述</text>
+          <textarea
+            class="textarea"
+            value="{{description}}"
+            maxlength="500"
+            placeholder="补充说明，方便茶顾问更快处理"
+            placeholder-class="input-placeholder"
+            bindinput="onDescInput"
+          />
+        </view>
+
+        <view class="form-tip">
+          当前为演示售后：不涉及真实退款，商家处理结果会以文字反馈展示。每笔订单仅可提交一条售后需求。
+        </view>
+      </view>
+
+      <view class="aftersale-bottom-space"></view>
+      <view class="fixed-bar submit-bar">
+        <button class="btn btn-primary btn-block" bindtap="onSubmit" disabled="{{submitting}}">
+          {{submitting ? '提交中…' : '提交售后需求'}}
+        </button>
+      </view>
+    </block>
+
+    <view wx:else class="card ineligible-card">
+      <text class="ineligible-title">暂时不能申请售后</text>
+      <text class="ineligible-desc">{{ineligibleText}}</text>
+      <view class="btn btn-ghost btn-sm back-order" bindtap="onBackOrder">返回订单详情</view>
+    </view>
+  </block>
+</view>

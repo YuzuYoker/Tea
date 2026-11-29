@@ -1,0 +1,15 @@
+<view class="product-card" bindtap="onTap" hover-class="product-card--hover" hover-stay-time="80">
+  <view class="cover">
+    <image src="{{cover}}" mode="aspectFill" lazy-load binderror="onImageError" />
+    <text wx:if="{{soldOut}}" class="sold-out">售罄</text>
+    <text wx:elif="{{product.isFeatured}}" class="featured">精选</text>
+  </view>
+  <view class="body">
+    <text class="name ellipsis">{{product.name}}</text>
+    <text class="subtitle ellipsis">{{product.subtitle}}</text>
+    <view class="meta">
+      <text class="price">{{priceText}}</text>
+      <text class="sales">已售 {{product.salesCount || 0}}</text>
+    </view>
+  </view>
+</view>

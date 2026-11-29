@@ -1,0 +1,60 @@
+.address-edit-page {
+  background: #f7f3ec;
+  padding-top: 20rpx;
+}
+
+.form-card {
+  margin: 0 28rpx;
+  padding: 28rpx 26rpx 8rpx;
+}
+
+.form-field {
+  margin-bottom: 26rpx;
+}
+
+.form-label .required {
+  color: #b34332;
+  margin-right: 4rpx;
+}
+
+.textarea {
+  height: 150rpx;
+}
+
+.default-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+  padding: 22rpx 0 26rpx;
+  border-top: 1rpx solid #f0e9dd;
+}
+
+.default-title {
+  display: block;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1f2a24;
+}
+
+.default-desc {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 20rpx;
+  color: #a49a89;
+}
+
+.privacy-note {
+  margin: 20rpx 34rpx 0;
+  font-size: 19rpx;
+  line-height: 1.7;
+  color: #a49a89;
+}
+
+.address-edit-bottom-space {
+  height: 170rpx;
+}
+
+.save-bar {
+  display: flex;
+}

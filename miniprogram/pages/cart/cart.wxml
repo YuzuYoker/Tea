@@ -1,0 +1,79 @@
+<view class="page cart-page">
+  <view class="cart-head pad">
+    <view>
+      <text class="cart-title">购物车</text>
+      <text class="cart-sub">{{cartCount ? '已选好茶，慢慢挑' : '把山野好茶放进袋子里'}}</text>
+    </view>
+    <text class="cart-count">{{cartCount}} 件</text>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading"><view class="spinner"></view><text>正在整理茶袋…</text></view>
+
+  <view wx:elif="{{error}}" class="error-state">
+    <view class="error-mark">!</view>
+    <view class="title">茶袋暂时打不开</view>
+    <view class="desc">{{error}}</view>
+    <view class="btn btn-primary btn-sm" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <block wx:elif="{{items.length}}">
+    <view class="cart-list pad">
+      <view
+        wx:for="{{items}}"
+        wx:key="id"
+        class="cart-item {{item.available ? '' : 'is-invalid'}}"
+      >
+        <view
+          class="check {{item.checked ? 'is-checked' : ''}} {{item.available ? '' : 'is-disabled'}}"
+          data-id="{{item.id}}"
+          bindtap="toggleItem"
+        >
+          <text wx:if="{{item.checked}}">✓</text>
+        </view>
+        <image class="cart-cover" src="{{item.cover}}" mode="aspectFill" />
+        <view class="cart-info">
+          <text class="cart-name ellipsis">{{item.productName}}</text>
+          <text class="cart-sku ellipsis">{{item.skuName}}</text>
+          <text wx:if="{{!item.available}}" class="invalid-reason">{{item.reason}}</text>
+          <view class="cart-bottom">
+            <text class="price cart-price">{{item.priceText}}</text>
+            <view wx:if="{{item.available}}" class="stepper">
+              <view class="step-btn {{item.qty <= 1 ? 'is-disabled' : ''}}" data-id="{{item.id}}" data-delta="-1" bindtap="changeQty">−</view>
+              <text class="step-value">{{item.qty}}</text>
+              <view class="step-btn {{item.qty >= item.stock || item.qty >= 99 ? 'is-disabled' : ''}}" data-id="{{item.id}}" data-delta="1" bindtap="changeQty">＋</view>
+            </view>
+            <text wx:else class="remove-link" data-id="{{item.id}}" bindtap="deleteItem">移出</text>
+          </view>
+        </view>
+        <text class="item-remove" data-id="{{item.id}}" bindtap="deleteItem">×</text>
+      </view>
+    </view>
+
+    <view class="cart-tip pad">
+      <text>满 ¥299 包邮，未满收取 ¥12 运费；演示支付不产生真实扣款。</text>
+    </view>
+    <view class="cart-bottom-space"></view>
+
+    <view class="fixed-bar cart-bar">
+      <view class="select-all" bindtap="toggleAll">
+        <view class="check {{allChecked ? 'is-checked' : ''}}"><text wx:if="{{allChecked}}">✓</text></view>
+        <text>全选</text>
+      </view>
+      <view class="total-box">
+        <view class="total-line"><text>合计</text><text class="total-price">{{subtotalText}}</text></view>
+        <text class="total-note">不含运费 · 结算时计算</text>
+      </view>
+      <button class="btn btn-primary checkout-btn" bindtap="onCheckout" disabled="{{!checkedCount}}">
+        {{checkoutLabel}}
+      </button>
+    </view>
+  </block>
+
+  <empty-state
+    wx:else
+    title="茶袋还是空的"
+    description="去首页挑一泡喜欢的古树茶吧。"
+    action-text="去逛逛"
+    bind:action="onShopping"
+  />
+</view>

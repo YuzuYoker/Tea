@@ -1,0 +1,123 @@
+<view class="page order-detail-page">
+  <view wx:if="{{loading}}" class="loading"><view class="spinner"></view><text>正在核对订单…</text></view>
+
+  <view wx:elif="{{error}}" class="error-state">
+    <view class="error-mark">!</view>
+    <view class="title">订单暂时取不到</view>
+    <view class="desc">{{error}}</view>
+    <view class="btn btn-primary btn-sm" bindtap="onRetry">重新加载</view>
+  </view>
+
+  <block wx:else>
+    <view class="status-hero">
+      <view class="hero-top">
+        <view>
+          <text class="hero-label">{{statusInfo.label}}</text>
+          <text class="hero-desc">{{statusInfo.desc}}</text>
+        </view>
+        <text class="hero-badge badge badge-gold" wx:if="{{order.paymentMode === 'demo'}}">演示支付</text>
+      </view>
+      <view class="hero-order">
+        <text class="hero-order-label">订单号</text>
+        <text class="hero-order-no" selectable>{{order.orderNo}}</text>
+      </view>
+    </view>
+
+    <view class="card address-card">
+      <view class="section-kicker">收货信息</view>
+      <view class="address-head">
+        <text class="address-name">{{order.receiver}}</text>
+        <text class="address-phone">{{order.phone}}</text>
+      </view>
+      <text class="address-text">{{order.address.full}}</text>
+    </view>
+
+    <view class="card items-card">
+      <view class="section-kicker">茶品快照</view>
+      <view wx:for="{{items}}" wx:key="key" class="detail-item">
+        <image class="item-cover" src="{{item.cover}}" mode="aspectFill" />
+        <view class="item-info">
+          <text class="item-name">{{item.productName}}</text>
+          <text class="item-sku">{{item.skuName}}</text>
+          <view class="item-price-line">
+            <text class="item-price">{{item.priceText}}</text>
+            <text class="item-qty">× {{item.qty}}</text>
+          </view>
+        </view>
+        <text class="item-subtotal">{{item.subtotalText}}</text>
+      </view>
+      <view class="amount-lines">
+        <view><text>商品小计</text><text>{{subtotalText}}</text></view>
+        <view><text>运费</text><text>{{freightText}}</text></view>
+        <view class="amount-total"><text>应付合计</text><text class="total">{{totalText}}</text></view>
+      </view>
+    </view>
+
+    <view wx:if="{{shipment}}" class="card shipment-card">
+      <view class="section-kicker">物流信息</view>
+      <view class="ship-line">
+        <text class="ship-company">{{shipment.company}}</text>
+        <text class="ship-no" selectable>{{shipment.trackingNo}}</text>
+      </view>
+      <text wx:if="{{shipment.note}}" class="ship-note">{{shipment.note}}</text>
+      <text class="ship-note">发货时间：{{shipment.createdText}}（商家登记，演示版不接第三方轨迹）</text>
+    </view>
+
+    <view wx:if="{{aftersale}}" class="card aftersale-card">
+      <view class="aftersale-head">
+        <view>
+          <text class="section-kicker">售后进度</text>
+          <text class="aftersale-type">{{aftersale.typeLabel}} · {{aftersale.reason}}</text>
+        </view>
+        <text class="badge badge-{{aftersale.tone}}">{{aftersale.statusLabel}}</text>
+      </view>
+      <text wx:if="{{aftersale.description}}" class="aftersale-desc">问题描述：{{aftersale.description}}</text>
+      <view wx:if="{{aftersale.merchantReply}}" class="merchant-reply">
+        <text class="reply-label">商家反馈</text>
+        <text class="reply-text">{{aftersale.merchantReply}}</text>
+      </view>
+      <text wx:else class="aftersale-wait">商家还未反馈，请耐心等待。</text>
+      <text class="aftersale-time">申请时间：{{aftersale.createdText}}</text>
+    </view>
+
+    <view class="card meta-card">
+      <view class="section-kicker">订单信息</view>
+      <view class="meta-row"><text>下单时间</text><text>{{createdText}}</text></view>
+      <view class="meta-row"><text>支付方式</text><text>{{order.paymentStatus === 'paid' ? paymentModeText : '未支付'}}</text></view>
+      <view class="meta-row" wx:if="{{paidText}}"><text>支付时间</text><text>{{paidText}}</text></view>
+      <view class="meta-row" wx:if="{{order.remark}}"><text>订单备注</text><text>{{order.remark}}</text></view>
+      <view class="meta-row" wx:if="{{order.cancelReason}}"><text>取消原因</text><text>{{order.cancelReason}}</text></view>
+    </view>
+
+    <view class="card timeline-card">
+      <view class="section-kicker">订单进度</view>
+      <view class="timeline">
+        <view wx:for="{{timeline}}" wx:key="key" class="timeline-item">
+          <view class="timeline-dot"></view>
+          <view class="timeline-copy">
+            <text class="timeline-label">{{item.label}}</text>
+            <text class="timeline-time">{{item.atText}}{{item.detailText}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="demo-note">演示支付说明：本订单支付仅为状态模拟，不调用微信支付，不产生真实扣款。</view>
+    </view>
+
+    <view class="detail-bottom-space"></view>
+
+    <view wx:if="{{hasAction}}" class="fixed-bar detail-actions">
+      <button wx:if="{{canCancel}}" class="btn btn-ghost btn-sm" bindtap="onCancel">取消订单</button>
+      <button wx:if="{{canPay}}" class="btn btn-primary btn-sm action-main" bindtap="onPay">立即支付（演示）</button>
+      <button wx:if="{{canConfirm}}" class="btn btn-primary btn-sm action-main" bindtap="onConfirm">确认收货</button>
+      <button wx:if="{{canAftersale}}" class="btn btn-ghost btn-sm" bindtap="onAftersale">申请售后</button>
+    </view>
+    <view wx:elif="{{order.status === 'pending_shipment'}}" class="fixed-bar shipped-wait">
+      <text>已付款，等待商家登记发货</text>
+      <button class="btn btn-ghost btn-xs" bindtap="onGoOrders">查看全部订单</button>
+    </view>
+    <view wx:elif="{{order.status === 'completed' && aftersale}}" class="fixed-bar shipped-wait">
+      <text>售后已提交，可查看商家反馈</text>
+      <button class="btn btn-ghost btn-xs" bindtap="onAftersale">查看售后</button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,54 @@
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 40rpx;
+  text-align: center;
+}
+
+.empty-mark {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e7efe8;
+  color: #2f5a44;
+  font-size: 38rpx;
+  font-weight: 700;
+  box-shadow: inset 0 0 0 2rpx rgba(176, 141, 87, 0.28);
+}
+
+.empty-title {
+  margin-top: 22rpx;
+  font-size: 29rpx;
+  font-weight: 700;
+  color: #45544a;
+}
+
+.empty-desc {
+  margin-top: 10rpx;
+  max-width: 480rpx;
+  font-size: 23rpx;
+  line-height: 1.7;
+  color: #9b9181;
+}
+
+.empty-action {
+  margin-top: 28rpx;
+}
+
+.empty-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 64rpx;
+  padding: 0 28rpx;
+  border: 1rpx solid #d9cebc;
+  border-radius: 32rpx;
+  background: #fffdf8;
+  color: #2f5a44;
+  font-size: 24rpx;
+  font-weight: 600;
+}

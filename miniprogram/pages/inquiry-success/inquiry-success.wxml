@@ -1,0 +1,48 @@
+<view class="page success-page">
+  <view class="success-hero">
+    <view class="success-seal">成</view>
+    <text class="success-kicker">询价已进入企业 CRM</text>
+    <text class="success-title">已收到你的山野心意</text>
+    <text class="success-desc">茶顾问会在 1 个工作日内联系你，确认数量、交期与定制细节。</text>
+  </view>
+
+  <view class="card inquiry-card">
+    <view class="inquiry-row">
+      <text class="inquiry-label">询价单号</text>
+      <text class="inquiry-no" selectable>{{inquiryNo || '已生成'}}</text>
+    </view>
+    <view class="inquiry-row">
+      <text class="inquiry-label">企业名称</text>
+      <text class="inquiry-value">{{enterpriseName || '企业采购询价'}}</text>
+    </view>
+    <view class="inquiry-row">
+      <text class="inquiry-label">当前状态</text>
+      <text class="badge badge-warn">待跟进</text>
+    </view>
+  </view>
+
+  <view class="card steps-card">
+    <text class="steps-title">接下来会发生什么</text>
+    <view class="step-row">
+      <view class="step-mark">01</view>
+      <view><text class="step-title">顾问联系</text><text class="step-desc">电话或微信确认采购场景与交付要求。</text></view>
+    </view>
+    <view class="step-row">
+      <view class="step-mark">02</view>
+      <view><text class="step-title">方案与报价</text><text class="step-desc">确认茶品、数量与定制方式，正式版可提供多版本 PDF 报价。</text></view>
+    </view>
+    <view class="step-row">
+      <view class="step-mark">03</view>
+      <view><text class="step-title">寄样与交付</text><text class="step-desc">按需寄样，确认后安排生产与分送。</text></view>
+    </view>
+  </view>
+
+  <view class="success-note">
+    企业询价与个人零售订单是两条独立流程；如需个人购买，可直接回首页选购。
+  </view>
+
+  <view class="actions">
+    <view class="btn btn-primary btn-block" bindtap="goHome">返回首页</view>
+    <view class="btn btn-ghost btn-block second-btn" bindtap="goInquiry">再提交一条询价</view>
+  </view>
+</view>

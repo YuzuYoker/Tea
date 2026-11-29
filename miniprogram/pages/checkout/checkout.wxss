@@ -1,0 +1,327 @@
+.checkout-page {
+  background: #f7f3ec;
+  padding-top: 24rpx;
+}
+
+.address-card {
+  position: relative;
+  margin: 0 28rpx;
+  padding: 26rpx 60rpx 26rpx 26rpx;
+  background:
+    radial-gradient(260rpx 150rpx at 95% 0%, rgba(176, 141, 87, 0.12), transparent 70%),
+    #fffdf8;
+}
+
+.address-main {
+  display: flex;
+  flex-direction: column;
+  gap: 8rpx;
+}
+
+.address-head {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+}
+
+.address-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #1f2a24;
+}
+
+.address-phone {
+  font-size: 24rpx;
+  color: #7c7468;
+}
+
+.address-text {
+  font-size: 24rpx;
+  line-height: 1.6;
+  color: #5c685f;
+}
+
+.address-arrow {
+  position: absolute;
+  right: 26rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #c1b5a3;
+  font-size: 42rpx;
+}
+
+.address-empty {
+  display: flex;
+  align-items: center;
+  gap: 18rpx;
+}
+
+.address-plus {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 50%;
+  background: #e7efe8;
+  color: #2f5a44;
+  font-size: 34rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.address-empty-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #23402e;
+}
+
+.address-empty-desc {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  color: #a49a89;
+}
+
+.items-card {
+  margin: 20rpx 28rpx 0;
+  padding: 8rpx 24rpx 10rpx;
+}
+
+.card-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18rpx 0 10rpx;
+}
+
+.caption-title {
+  font-size: 27rpx;
+  font-weight: 700;
+  color: #1f2a24;
+}
+
+.caption-count {
+  font-size: 21rpx;
+  color: #a49a89;
+}
+
+.checkout-item {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 18rpx 0;
+  border-bottom: 1rpx solid #f0e9dd;
+}
+
+.checkout-item:last-child {
+  border-bottom: none;
+}
+
+.item-cover {
+  width: 132rpx;
+  height: 132rpx;
+  border-radius: 14rpx;
+  background: #f0e9dd;
+  flex: none;
+}
+
+.item-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4rpx;
+}
+
+.item-name {
+  font-size: 25rpx;
+  font-weight: 600;
+  color: #1f2a24;
+}
+
+.item-sku {
+  font-size: 21rpx;
+  color: #9b9181;
+}
+
+.item-invalid {
+  font-size: 19rpx;
+  color: #b34332;
+}
+
+.item-bottom {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 4rpx;
+}
+
+.item-price {
+  font-size: 24rpx;
+  color: #2f5a44;
+  font-weight: 600;
+}
+
+.item-qty {
+  font-size: 21rpx;
+  color: #9b9181;
+}
+
+.item-subtotal {
+  flex: none;
+  font-size: 25rpx;
+  font-weight: 700;
+  color: #23402e;
+}
+
+.summary-card {
+  margin: 20rpx 28rpx 0;
+  padding: 20rpx 26rpx;
+}
+
+.summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8rpx 0;
+  font-size: 24rpx;
+  color: #6c786f;
+}
+
+.summary-total {
+  margin-top: 8rpx;
+  padding-top: 18rpx;
+  border-top: 1rpx solid #eee5d8;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #1f2a24;
+}
+
+.total-price {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #23402e;
+}
+
+.freight-rule {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 19rpx;
+  color: #b0a696;
+}
+
+.remark-card {
+  margin: 20rpx 28rpx 0;
+  padding: 8rpx 24rpx 20rpx;
+}
+
+.remark-input {
+  height: 140rpx;
+  background: #fbf7ef;
+}
+
+.pay-notice {
+  display: flex;
+  gap: 16rpx;
+  margin: 22rpx 28rpx 0;
+  padding: 20rpx;
+  border-radius: 20rpx;
+  background: #fdf6e8;
+  border: 1rpx solid #ead6b3;
+}
+
+.notice-seal {
+  width: 54rpx;
+  height: 54rpx;
+  border-radius: 50%;
+  background: #b08d57;
+  color: #fffaf0;
+  font-size: 22rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.notice-copy {
+  flex: 1;
+}
+
+.notice-title {
+  display: block;
+  font-size: 24rpx;
+  font-weight: 700;
+  color: #8a6a3c;
+}
+
+.notice-desc {
+  display: block;
+  margin-top: 4rpx;
+  font-size: 21rpx;
+  line-height: 1.65;
+  color: #8f7c5b;
+}
+
+.retail-note {
+  margin: 20rpx 28rpx 0;
+  text-align: center;
+  font-size: 19rpx;
+  color: #a49a89;
+  letter-spacing: 0.5rpx;
+}
+
+.invalid-banner {
+  margin: 18rpx 28rpx 0;
+  padding: 14rpx 18rpx;
+  border-radius: 12rpx;
+  background: #fbe9e6;
+  color: #b34332;
+  font-size: 21rpx;
+  line-height: 1.6;
+}
+
+.checkout-bottom-space {
+  height: 200rpx;
+}
+
+.checkout-bar {
+  display: flex;
+  align-items: center;
+  gap: 22rpx;
+}
+
+.bottom-total {
+  flex: 1;
+}
+
+.bottom-label {
+  font-size: 21rpx;
+  color: #7c7468;
+  margin-right: 8rpx;
+}
+
+.bottom-price {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #23402e;
+}
+
+.bottom-note {
+  display: block;
+  margin-top: 2rpx;
+  font-size: 18rpx;
+  color: #b0a696;
+}
+
+.submit-btn {
+  flex: none;
+  height: 80rpx;
+  border-radius: 40rpx;
+  padding: 0 42rpx;
+  font-size: 27rpx;
+}
+
+.back-home {
+  margin-top: 16rpx;
+}

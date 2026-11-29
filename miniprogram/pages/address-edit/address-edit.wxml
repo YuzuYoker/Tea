@@ -1,0 +1,77 @@
+<view class="page address-edit-page">
+  <view wx:if="{{loading}}" class="loading"><view class="spinner"></view><text>正在取地址…</text></view>
+
+  <block wx:else>
+    <view class="form-card card">
+      <view class="form-field">
+        <text class="form-label"><text class="required">*</text> 收货人</text>
+        <input
+          class="input"
+          value="{{form.receiver}}"
+          data-field="receiver"
+          maxlength="20"
+          placeholder="请填写收货人姓名"
+          placeholder-class="input-placeholder"
+          bindinput="onFieldInput"
+        />
+      </view>
+
+      <view class="form-field">
+        <text class="form-label"><text class="required">*</text> 联系电话</text>
+        <input
+          class="input"
+          type="number"
+          value="{{form.phone}}"
+          data-field="phone"
+          maxlength="11"
+          placeholder="请填写 11 位手机号"
+          placeholder-class="input-placeholder"
+          bindinput="onFieldInput"
+        />
+      </view>
+
+      <view class="form-field">
+        <text class="form-label"><text class="required">*</text> 省 / 市 / 区</text>
+        <picker mode="region" value="{{region}}" bindchange="onRegionChange">
+          <view class="picker-row">
+            <text class="{{regionText ? '' : 'placeholder'}}">{{regionText || '请选择省 / 市 / 区'}}</text>
+            <text class="picker-arrow">›</text>
+          </view>
+        </picker>
+      </view>
+
+      <view class="form-field">
+        <text class="form-label"><text class="required">*</text> 详细地址</text>
+        <textarea
+          class="textarea"
+          value="{{form.detail}}"
+          data-field="detail"
+          maxlength="100"
+          placeholder="街道、门牌号、楼层等"
+          placeholder-class="input-placeholder"
+          bindinput="onFieldInput"
+        />
+      </view>
+
+      <view class="default-row">
+        <view>
+          <text class="default-title">设为默认地址</text>
+          <text class="default-desc">下单时优先使用该地址</text>
+        </view>
+        <switch checked="{{form.isDefault}}" color="#2f5a44" bindchange="onDefaultChange" />
+      </view>
+    </view>
+
+    <view class="privacy-note">
+      地址信息仅保存在本机演示数据库中，用于演示下单与后台 CRM 查看；正式上线需接入隐私政策与用户授权。
+    </view>
+
+    <view class="address-edit-bottom-space"></view>
+
+    <view class="fixed-bar save-bar">
+      <button class="btn btn-primary btn-block" bindtap="onSave" disabled="{{saving}}">
+        {{saving ? '保存中…' : '保存地址'}}
+      </button>
+    </view>
+  </block>
+</view>

@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>茶韵山林 · 运营后台</title>
+  <link rel="stylesheet" href="/admin/css/admin.css">
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <section class="login-brand">
+      <div class="login-brand-top">
+        <img src="/static/images/logo.png" alt="茶韵山林" class="brand-logo">
+        <div>
+          <p class="eyebrow">茶韵山林 · 运营中台</p>
+          <h1>客来茶当酒<br>韵满山林古树茶</h1>
+        </div>
+      </div>
+      <p class="login-lead">从古树茶山到茶杯，把商品、库存、订单、售后与企业客户放在一处认真打理。</p>
+      <ul class="login-points">
+        <li><span>01</span> 商品与规格、库存流水实时维护</li>
+        <li><span>02</span> 零售订单发货与售后跟进</li>
+        <li><span>03</span> 个人 / 企业 CRM 与询价协同</li>
+      </ul>
+      <p class="login-foot">演示系统 · 数据保存在本机 SQLite · 演示支付不产生真实扣款</p>
+    </section>
+    <section class="login-panel">
+      <form id="login-form" class="login-form" autocomplete="on">
+        <p class="eyebrow">Staff Only</p>
+        <h2>运营登录</h2>
+        <p class="muted">请使用演示账号进入管理后台</p>
+        <label class="field">
+          <span>账号</span>
+          <input class="input" name="username" autocomplete="username" placeholder="请输入账号" required>
+        </label>
+        <label class="field">
+          <span>密码</span>
+          <input class="input" name="password" type="password" autocomplete="current-password" placeholder="请输入密码" required>
+        </label>
+        <p id="login-error" class="form-error" hidden></p>
+        <button id="login-submit" class="btn btn--primary btn--block" type="submit">进入后台</button>
+        <div class="demo-accounts">
+          <p><strong>超级管理员</strong> admin / Shanlin@Tea2026</p>
+          <p><strong>运营专员</strong> ops / Shanlin@Tea2026 <span>（无 CRM 权限）</span></p>
+          <p><span>默认演示密码，部署前请用环境变量覆盖。</span></p>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <div id="app-shell" class="app-shell" hidden>
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <img src="/static/images/logo.png" alt="" class="brand-logo brand-logo--sm">
+        <div>
+          <strong>茶韵山林</strong>
+          <span>运营中台</span>
+        </div>
+      </div>
+      <nav id="nav" class="nav"></nav>
+      <div class="sidebar-foot">
+        <p class="sidebar-note">演示环境</p>
+        <div id="sidebar-admin"></div>
+        <button id="logout-btn" class="btn btn--ghost btn--sm btn--block" type="button">退出登录</button>
+      </div>
+    </aside>
+    <div class="app-main">
+      <header class="topbar">
+        <button id="menu-toggle" class="icon-btn menu-toggle" type="button" aria-label="打开菜单">☰</button>
+        <div class="page-heading">
+          <h1 id="page-title">运营概览</h1>
+          <p id="page-subtitle">今天的生意，一眼看清</p>
+        </div>
+        <div class="topbar-actions">
+          <button id="refresh-btn" class="btn btn--ghost btn--sm" type="button">刷新</button>
+          <div id="admin-chip" class="admin-chip"></div>
+        </div>
+      </header>
+      <main id="view" class="view" aria-live="polite"></main>
+    </div>
+    <div id="sidebar-mask" class="sidebar-mask" hidden></div>
+  </div>
+
+  <div id="toast-root" class="toast-root" aria-live="assertive"></div>
+  <div id="dialog-root"></div>
+  <script type="module" src="/admin/js/app.js"></script>
+</body>
+</html>
